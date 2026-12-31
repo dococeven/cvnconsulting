@@ -1,6 +1,6 @@
 # cvnconsulting — committee review context
 
-**Context**: `cvnconsulting` · **Version**: 2 · **Date**: 2026-12-31 · **Source**: Need `CVN-N019` (draft), ADRs A0001 and A0006–A0013 (draft)
+**Context**: `cvnconsulting` · **Version**: 3 · **Date**: 2026-12-31 · **Source**: Need `CVN-N019` (draft), ADRs A0001 and A0006–A0013 (draft)
 
 > **What this file is.** The review context of the cvnconsulting repository: everything a committee expert needs to judge a dossier, in one self-contained file. It is given to the committee ahead of each dossier and depends on no file of another repository. It is public, like the dossiers (A0012 invariant 4): no client name, client figure, client document or content of a reference case.
 >
@@ -23,6 +23,7 @@ Two questions stay separate: does the library save the owner's time on real work
 | Repository | Public, named `cvnconsulting` (2026-12-31) |
 | Governance | Cloned from the owner's `cvntradeAg` repository, without its code, its history or its research decisions (2026-12-31) |
 | Reductions of the clone | No type check, test, bench or model-run command; one development dependency; the paths, file patterns and founding ADR check of the laboratory removed (2026-12-31, before any plan review: see the bootstrap plan) |
+| Departures D1 and D2 of the bootstrap | Accepted for `CVN-N019-EA-S01` only: implementation before the plan review; start without a tracker Story and without `make obs-check`. The forbidden-strings check of the published commits, `make obs-check` and both reviews stay required before the merge (2026-12-31, bootstrap plan §9) |
 
 Everything else in the Need is a proposal in `draft`: licence, language of the skills, first task, Epics.
 

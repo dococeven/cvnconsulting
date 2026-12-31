@@ -239,7 +239,9 @@ The five conditions, cumulative (`documentation/process/GITHUB_SETUP.md`):
 | Q1 | Licence | Decide by M3 at the latest (Need, section 6) |
 | Q2 | Are D1 and D2 accepted, for this bootstrap only? | Accept. The acceptance waives neither the forbidden-strings check of the published commits, nor `make obs-check`, nor the two reviews before the merge |
 
-**Owner's decision on Q2**: not recorded yet. This revision is not submitted without it.
+**Owner's decision on Q2, 2026-12-31**, given after session `4b45fd97` and before this submission (translated from French):
+
+> I accept the departures D1 (work done and PR opened before the plan review) and D2 (work started without a Story in the tracker and without `make obs-check`), exceptionally and for this bootstrap only. This decision waives neither the forbidden-strings check of the commits already published, nor `make obs-check`, nor the two reviews before the merge.
 
 ## 10. Departures
 
@@ -262,13 +264,13 @@ Previous review: session `4b45fd97`, `REJECTED`; head `67d8bb673b66831967dacf940
 
 | Finding | Treatment |
 |---|---|
-| B1 — no owner decision on D1 and D2 | §9, Q2. The publication without the private check is explicit in §3.4. The chronology and the stop rules are unchanged |
+| B1 — no owner decision on D1 and D2 | Accepted by the owner on 2026-12-31 (§9, Q2); added to the owner decisions of the committee context, now version 3. The publication without the private check is explicit in §3.4. The chronology and the stop rules are unchanged |
 | E1 — inventory and exit criteria | §3.7 and §8 |
 | Optional: `.xlsm`, `.xlsb` | Refused: one expression of `policy.toml` and two cases in `test_data_and_logs`. Other formats wait for a need |
 | Optional: separation of the checks in the PR checklist | Not taken: §3.4 states it |
 | Optional: reason of the local test skip | One test needs `detect-secrets`, absent from the local environment. Recorded again in the `pr_review` |
 
-The rest of the change is this plan and the Story's record. The size exceeds the target of a differential revision because G3 reads one complete plan.
+The rest of the change is this plan, the committee context and the Story's record. The size exceeds the target of a differential revision because G3 reads one complete plan.
 
 ---
 
