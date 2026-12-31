@@ -1,7 +1,7 @@
 # A0008 — Structured logging; no client material or evaluation result in logs
 
 **Status**: draft
-**Date**: 2026-12-26
+**Date**: 2026-12-31
 **Introduced by**: `CVN-N019-EA-S01`
 **Supersedes**: none · **Superseded by**: none
 **History**: New. Adapted from the ADR of the same number in the owner's other governed repositories.
@@ -24,7 +24,7 @@ One `log_event(name, **fields)` helper writes `event=<name> key=value` lines, fr
 
 ## Alternatives rejected
 
-Free-form messages and exception text (leak-prone); logging candidate metrics for convenience (opens the channel that the isolation rule closes).
+Free-form messages and exception text (leak-prone); logging evaluation scores for convenience (a second, uncontrolled copy of a private record).
 
 ## Consequences
 

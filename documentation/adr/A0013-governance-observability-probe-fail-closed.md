@@ -1,7 +1,7 @@
 # A0013 — Governance observability probe, fail-closed; run telemetry is decided with the evaluation
 
 **Status**: draft
-**Date**: 2026-12-26
+**Date**: 2026-12-31
 **Introduced by**: `CVN-N019-EA-S01`
 **Supersedes**: none · **Superseded by**: none
 **History**: New. Adapted from the ADR of the same number in the owner's other governed repositories, where it also governs a running service. This repository has no service: the part that concerns the governance skills is kept, and the telemetry of the evaluation runs is left as an open decision.

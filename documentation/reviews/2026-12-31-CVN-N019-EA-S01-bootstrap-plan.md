@@ -1,10 +1,10 @@
 # Plan — `CVN-N019-EA-S01` — Need and governance layer of the repository
 
-**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: `wp#321` · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 3
+**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: `wp#321` · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 4
 
 > Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, cluster, key, client material, personal data or content of a private repository. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
 >
-> **History.** Revision 1: first version, written after the implementation (D1); never submitted to the committee. Revision 2: after a technical pre-review without committee verdict, Word, PowerPoint and PDF files are refused (§3.2) and K3 of the Need states what each check covers (§3.4). Revision 3: the Need, the Epic and the Story are in the tracker; the question of the identifier is closed (§2).
+> **History.** Revision 1: first version, written after the implementation (D1); never submitted to the committee. Revision 2: after a technical pre-review without committee verdict, Word, PowerPoint and PDF files are refused (§3.2) and K3 of the Need states what each check covers (§3.4). Revision 3: the Need, the Epic and the Story are in the tracker; the question of the identifier is closed (§2). Revision 4, the first one submitted: evidence for a reader without the repository (§2, §3.5, §3.6); the deny rules are stated as extended, not unchanged (§3.2); known gaps of `private_files` stated (§3.4); a sentence of the laboratory removed from A0008 and the ADR dates corrected.
 
 ## 1. Goal and scope
 
@@ -23,6 +23,8 @@
 - The founding ADRs A0002–A0004 (skill format and foundation; evaluation; confidentiality), the Epic documents, any skill of the library: later Stories.
 - GitHub settings: the owner, after merge. Licence: the owner.
 
+**Carried obligations.** None received: this is the first Story. It creates two, in `documentation/process/CLAUDE_CODE_SESSIONS.md`: pin the compatibility test to the squash commit (first PR after the merge), and restore the founding ADR check with its test (the Story that writes A0002 to A0004).
+
 ## 2. Verified facts
 
 **Confirmed (checked on 2026-12-31):**
@@ -30,6 +32,8 @@
 2. `ruff` 0.17.8 is published on PyPI and not yanked (<https://pypi.org/project/ruff/0.17.8/>).
 3. The base of the PR, `52f88277bcf00eac7eaa6b971fd938c40b278078`, holds `README.md` only (`git ls-tree -r --name-only`): no policy.
 4. The tracker project `cvnconsulting` holds the Need (`wp#319`), the Epic (`wp#320`), this Story (`wp#321`) and the versions M0 to M3. A search for `CVN-N019` across the tracker's projects returned nothing before their creation.
+5. The source of the clone is `cvntradeAg` at `a623894fbc05fe306b26d8ab405c013ceb1c6c5d`, a public repository. The comparison of §3.5 was made file by file against that commit.
+6. CI on the PR's head `2d4daa2aa865cabb6d6bfffa0c68214f068e4102`, before this revision: `qa` and `repo-hygiene` pass; `guardrails` fails (§3.6).
 
 **Assumed (not re-verified):**
 - The devcontainer image digest and the hashes of `.github/*-requirements.txt`, unchanged from `cvntradeAg`.
@@ -59,8 +63,8 @@
 | Allowed dependencies | `ruff` only | Nothing else is used |
 | Check that the founding ADRs exist, and its test | Removed | A0002–A0004 were the laboratory's; to restore with the three founding ADRs |
 | Exception of A0009 for the address of the model provider | Removed | No code calls a model |
-| Claude Code deny rules | Unchanged | They protect files of the owner's machine |
-| G1–G6, gate, pins, secret scan, private files | Unchanged | — |
+| Claude Code deny rules | **Extended**: the 26 rules of the source, plus three | The three deny reading and editing a private folder of the owner's machine; they were in the owner's working copy of `cvntradeAg`, not in its `main` |
+| G1–G6, gate, pin check, secret scan | Unchanged | Evaluator, gate and workflow differ by the names only (§3.5) |
 
 ### 3.3 Compatibility test of the gate
 
@@ -71,15 +75,67 @@
 | Check | At commit | In CI | Limit |
 |---|---|---|---|
 | Secret scan | yes | yes | Secrets, not client names |
-| `private_files` | yes | yes | File names, not content |
+| `private_files` | yes | yes | File names, not content. Not refused today: Excel with macros or binary (`.xlsm`, `.xlsb`), OpenDocument, Keynote, Pages, Numbers, images |
 | Forbidden strings | yes, private list | **no** | A public workflow must not hold the list; the hook refuses without it |
 | Owner review | — | on the PR | The only control of the meaning of a text |
 
 The first commits were published before the forbidden-strings check could run. The owner creates the list, then checks the tree and the commits already published before the merge.
 
+The patterns of `private_files`, in `.github/guardrails/policy.toml`:
+
+```text
+(^|/)local/        (^|/)\.env$        (^|/)\.env\.[^/]+$
+(^|/)\.governance\.mk$        (^|/)\.forbidden-strings$
+\.(sqlite|sqlite3|db)(-wal|-shm|-journal)?$
+(?i)^data/
+(?i)\.(parquet|feather|arrow|orc|avro|csv|tsv|xlsx?|np[yz]|pkl|pickle|h5|hdf5|duckdb)$
+(?i)\.(do[ct][xm]?|p(pt|ot|ps)[xm]?|pdf)$        <- added by this Story
+(?i)\.(zip|gz|zst|7z|tar)$        (?i)\.(log|jsonl|ndjson)$
+```
+
+### 3.5 Inventory of the clone
+
+101 tracked files, compared with the source commit (§2, fact 5):
+
+| Group | Files | Content |
+|---|---|---|
+| Identical | 45 | Pin check, observability probe, forbidden-strings script, guardrails workflow, hash-locked tool requirements, 27 test fixtures |
+| Identical after renaming the project and the Need | 8 | Evaluator `scripts/guardrails.py`, gate `scripts/guardrails_gate.py`, `scripts/gov.sh`, three test modules, one skill, `GITHUB_SETUP.md` |
+| Adapted | 44 | See below |
+| New | 4 | Need, Story file, this plan, A0008 (its file name names the client material) |
+
+Adapted files that carry a control (lines added and removed, names normalised, before this revision):
+
+| File | +/− | Change |
+|---|---|---|
+| `.github/guardrails/policy.toml` | 16/27 | Paths, patterns and dependency lists of §3.2 |
+| `.github/workflows/ci.yml` | 2/12 | Type check, bench image and `pytest` steps removed |
+| `.pre-commit-config.yaml` | 1/7 | Type check hook removed |
+| `.claude/settings.json` | 3/0 | Three deny rules added |
+| `scripts/hygiene.py` | 2/4 | Founding ADR check removed |
+| `scripts/tests/test_hygiene.py` | 13/14 | Test of the removed check deleted; test of Word, PowerPoint and PDF added |
+| `scripts/tests/test_pins.py` | 6/1 | The fixtures bring their own allowed lists, since those of the repository are shorter |
+| `scripts/tests/test_patterns.py`, `test_rules.py` | 10/11 | Example paths and one dependency name |
+| `scripts/tests/test_gate_compatibility.py` | 5/2 | §3.3 |
+
+The other adapted files are ADRs, process documents, templates and project metadata. No workflow gains a permission or a secret.
+
+### 3.6 State of the gate on this PR
+
+Output of the job `guardrails` at the head of §2, fact 6:
+
+```text
+evaluation=applicable sha=52f88277... outcome=ERROR reason=no_applicable_policy
+evaluation=candidate  sha=2d4daa2a... outcome=FAIL
+  plan dossier: no verdict line in the verdict block
+  sensitive paths changed; evidence block missing
+```
+
+The first line is the bootstrap exception: the base holds no policy. The two failures of `candidate` are G3 and G5: they wait for this review and for the `pr_review`. G1, G2, G4 and G6 pass.
+
 ## 4. ADR check
 
-- **New or changed ADRs**: A0001 and A0006–A0013, all `draft`, cloned and adapted. Mechanisms kept; market data, registry and judge replaced by client material and evaluation records.
+- **New or changed ADRs**: A0001 and A0006–A0013, all `draft`, cloned and adapted. Mechanisms kept; market data, registry and judge replaced by client material and evaluation records. Three rules of the source are dropped because their object does not exist here: the exception for the address of a model provider (A0009), the ban on trading clients (A0006) and the rule on the runs of the laboratory's first milestone (A0013).
 - **ADRs that apply**: A0006 (pins), A0009 (public hygiene), A0010 (process), A0012 (reviews).
 
 ## 5. Dependencies
@@ -121,14 +177,16 @@ No test reads client material, calls the network or needs a real key.
 
 | # | Departure | Where |
 |---|---|---|
-| D1 | **[DEPARTURE D1]** The implementation and the PR preceded this plan and its review (A0010, `STORY_WORKFLOW.md` steps 3 to 7) | §3.1 |
+| D1 | **[DEPARTURE D1]** The implementation and the PR preceded this plan and its review (A0010, `STORY_WORKFLOW.md` steps 3 to 7). The Story is still `New` in the tracker | §3.1 |
 | D2 | **[DEPARTURE D2]** Work started without the Story in the tracker, where it was created afterwards, and without `make obs-check` (A0013 invariant 1), still not run: the tooling is not wired on this clone | §2 |
 
 ## 11. Question for the committee
 
+The review covers the plan. The conformity of the files with it is the subject of the `pr_review`, with its own dossier. Decisions to validate:
+
 1. Is the reduction of the controls (§3.2) justified, item by item?
 2. Is the temporary reference of the compatibility test (§3.3) acceptable until the next PR?
-3. Are the controls of client material (§3.4) sufficient, given that the private list stays out of CI?
+3. Are the controls of client material (§3.4) sufficient, given that the private list stays out of CI and that some office formats are not refused?
 4. Can the plan be accepted with the departures D1 and D2?
 
 ---

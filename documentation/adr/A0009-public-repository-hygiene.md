@@ -1,7 +1,7 @@
 # A0009 — Public repository hygiene
 
 **Status**: draft
-**Date**: 2026-12-26
+**Date**: 2026-12-31
 **Introduced by**: `CVN-N019-EA-S01`
 **Supersedes**: none · **Superseded by**: none
 **History**: New. Adapted from the ADR of the same number in the owner's other governed repositories.

@@ -24,7 +24,7 @@ Two questions stay separate: does the library save the owner's time on real work
 | Governance | Cloned from the owner's `cvntradeAg` repository, without its code, its history or its research decisions (2026-12-31) |
 | Reductions of the clone | No type check, test, bench or model-run command; one development dependency; the paths, file patterns and founding ADR check of the laboratory removed (2026-12-31, before any plan review: see the bootstrap plan) |
 
-Everything else in the Need is a proposal in `draft`: identifier, licence, language of the skills, first task, Epics.
+Everything else in the Need is a proposal in `draft`: licence, language of the skills, first task, Epics.
 
 ### Status
 
