@@ -1,7 +1,7 @@
 # PR review — `CVN-N019-EA-S01` — PR #1 — Need and governance layer cloned from cvntradeAg
 
 **Story**: `CVN-N019-EA-S01` · **PR**: #1 · **Plan**: `documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md` · **Date**: 2026-12-31 · **Revision**: 1 · **Size**: 254 lines, ~4,400 tokens
-**Reviewed base**: `52f88277bcf00eac7eaa6b971fd938c40b278078` · **Reviewed content**: commit `36d819cd4727f5ec728bdc1e8a92034f99c30928`. The next commit adds this dossier with no other change; it is the evidence block's `reviewed_head_sha` (the PR head commit, not the synthetic merge commit)
+**Reviewed base**: `52f88277bcf00eac7eaa6b971fd938c40b278078` · **Reviewed content**: commit `36d819cd4727f5ec728bdc1e8a92034f99c30928`. The commits after it change this dossier only; the last one is the evidence block's `reviewed_head_sha` (the PR head commit, not the synthetic merge commit)
 
 > Self-contained and public (A0012 invariant 4). The text above `## Verdict` is digested into the `committee_review` evidence block (`dossier_sha256`): after the review, only the verdict block may change. Any other change, a new commit, a merge from the base branch or a rebase invalidates the evidence and needs a new review.
 
@@ -194,7 +194,7 @@ The 26 others are the source's: private files of the working tree, `gh pr merge`
 
 **X5** — `scripts/tests/test_gate_compatibility.py`; `BOOTSTRAP = git(ROOT, "rev-parse", "HEAD")`, and the synthetic PR is built on it in a temporary clone:
 
-```python
+```text
     def test_compliant_pr(self) -> None:
         block = rules.evidence(
             reviewed_base_sha=f'"{BOOTSTRAP}"',
@@ -211,7 +211,7 @@ Three negative controls follow: an evaluator with another interface, a missing o
 
 **X6** — `scripts/tests/test_hygiene.py`:
 
-```python
+```text
     def test_data_and_logs(self) -> None:
         extensions = (
             "parquet feather arrow orc avro csv tsv xls xlsx xlsm xlsb npy npz pkl pickle h5 hdf5 duckdb "
@@ -233,7 +233,7 @@ Three negative controls follow: an evaluator with another interface, a missing o
         self.assertEqual(hygiene.check_private_files(ROOT, good, POLICY), [])
 ```
 
-Full diff: `git diff 52f88277bcf00eac7eaa6b971fd938c40b278078 36d819cd4727f5ec728bdc1e8a92034f99c30928`, SHA-256 of its output `e4b62d122c6471c2ed9739a733a685dfe4ee2b7839769b887da7d3d8278796b4`. This dossier is not in it: the next commit adds it.
+Full diff: `git diff 52f88277bcf00eac7eaa6b971fd938c40b278078 36d819cd4727f5ec728bdc1e8a92034f99c30928`, SHA-256 of its output `e4b62d122c6471c2ed9739a733a685dfe4ee2b7839769b887da7d3d8278796b4`. This dossier is not in it: only later commits touch it.
 
 ## 7. Question for the committee
 
