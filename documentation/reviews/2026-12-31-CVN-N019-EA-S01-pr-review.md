@@ -245,9 +245,9 @@ Full diff: `git diff 52f88277bcf00eac7eaa6b971fd938c40b278078 36d819cd4727f5ec72
 
 ## Verdict
 
-**Verdict**:
+**Verdict**: `PASSED` · **Date**: 2026-12-31 · **Committee session**: `9be92727` · **Meeting**: `meeting#323`
 
-**Blockers**:
+**Blockers**: none
 
 **Owner decision**:
 
