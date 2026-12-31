@@ -56,7 +56,7 @@ class EnvReadRulesTest(unittest.TestCase):
 
 
 class HiddenRecordsRulesTest(unittest.TestCase):
-    """The records of the hidden run, wherever the owner puts them (plan of ``CVN-N018-EF-S02``, §3.3)."""
+    """A private folder of the owner's machine stays denied, wherever it is."""
 
     def test_rules(self) -> None:
         self.assertIn("Read(//**/m0-hidden/**)", DENY)  # "//" starts at the root of the file system
