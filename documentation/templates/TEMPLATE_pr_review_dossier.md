@@ -33,7 +33,7 @@
 - Negative and positive controls: <results>
 - Carried obligations met: <list>
 
-No test reads real market data or sealed data, calls the network or needs a real key.
+No test reads client material, calls the network or needs a real key.
 
 ## 5. Departures from the plan
 

@@ -36,15 +36,15 @@ max-statements = 50
 # The governance scripts keep the two exception rules only (A0007 invariant 6).
 "scripts/**" = ["E", "F", "I", "B", "UP", "C901", "PLR0912", "PLR0915", "T20", "TID251"]
 
-# src/ reads no environment variable and opens no connection: no key and no order can pass.
+# src/ reads no environment variable and opens no connection: no key and no client material can leave.
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 "logging".msg = "use cvnconsulting.log.log_event (A0008)"
-"os.environ".msg = "src/ reads no environment variable (A0002 invariant 10)"
-"os.getenv".msg = "src/ reads no environment variable (A0002 invariant 10)"
-"asyncio".msg = "no network in src/ (A0002)"
-"ftplib".msg = "no network in src/ (A0002)"
-"http".msg = "no network in src/ (A0002)"
-"smtplib".msg = "no network in src/ (A0002)"
-"socket".msg = "no network in src/ (A0002)"
-"ssl".msg = "no network in src/ (A0002)"
-"urllib".msg = "no network in src/ (A0002)"
+"os.environ".msg = "src/ reads no environment variable (A0009)"
+"os.getenv".msg = "src/ reads no environment variable (A0009)"
+"asyncio".msg = "no network in src/ (A0009)"
+"ftplib".msg = "no network in src/ (A0009)"
+"http".msg = "no network in src/ (A0009)"
+"smtplib".msg = "no network in src/ (A0009)"
+"socket".msg = "no network in src/ (A0009)"
+"ssl".msg = "no network in src/ (A0009)"
+"urllib".msg = "no network in src/ (A0009)"

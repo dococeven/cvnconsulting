@@ -13,9 +13,9 @@ Plan: documentation/reviews/<plan dossier>.md
 
 ## Checks
 
-- [ ] No test reads real market data or sealed data, calls the network or needs a real key.
+- [ ] No test reads client material, calls the network or needs a real key.
 - [ ] `pre-commit run --all-files` and `python3 -m unittest discover -s scripts/tests -t .` pass locally.
-- [ ] No market data, registry content, access log, host, key or private string (forbidden-strings check run).
+- [ ] No client name, figure or document, no host, key or private string (forbidden-strings check run).
 - [ ] ADR changes update `documentation/adr/index.md` and `documentation/process/COMMITTEE_CONTEXT.md` (G4).
 
 ## Owner checklist for control files

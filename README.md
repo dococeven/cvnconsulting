@@ -2,7 +2,7 @@
 
 A library of Claude skills for the consulting practice: the house method, voice and charter, loaded when a deliverable calls for them. A skill stays only if it does measurably better than a plain request.
 
-**Status: Need in draft, nothing built.** The governance layer was cloned from `cvntradeAg` and is not yet adapted to this repository.
+**Status: Need in draft, nothing built.**
 
 - [Need CVN-N019](documentation/needs/CVN-N019-consulting-skills-library.md)
 - [CLAUDE.md](CLAUDE.md) — environment, commands and rules

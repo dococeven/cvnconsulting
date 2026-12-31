@@ -8,7 +8,7 @@ The repository is public. Client material, reference cases, accepted deliverable
 
 ## Status
 
-**Need in draft, nothing built.** The governance layer was cloned from `cvntradeAg` on 2026-12-31 and is **adapted in part**: the commands, CI and guardrail policy fit this repository, but several ADR texts and process documents still describe the laboratory. The list is in `documentation/process/CLAUDE_CODE_SESSIONS.md`, under the bootstrap Story `CVN-N019-EA-S01`. Until that Story is done, read an ADR or a control with that in mind and report what does not fit; do not act on a rule about market data, a registry or a judge.
+**Need in draft, nothing built.** The governance layer was cloned from `cvntradeAg` on 2026-12-31 and adapted by the bootstrap Story `CVN-N019-EA-S01`, whose plan lists the controls removed. If a rule about market data, a registry or a judge remains, it is a leftover: report it, do not apply it.
 
 There is no `src/`, no `tests/` and no skill of the library yet. The skills under `.claude/skills/` are the governance skills, not the library.
 

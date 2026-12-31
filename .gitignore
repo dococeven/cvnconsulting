@@ -1,6 +1,5 @@
 # Private local files: never committed. local/ holds development material only;
-# the live registry, access logs and market data live outside the working tree
-# (A0002 invariant 4, A0009).
+# client material lives outside the working tree (A0009).
 local/
 .env
 .env.*
@@ -8,9 +7,9 @@ local/
 .governance.mk
 .claude/settings.local.json
 
-# Market data and derived data sets: never in this repository (A0009). For convenience
+# Client material and data files: never in this repository (A0009). For convenience
 # only: the enforced list is private_file_patterns in .github/guardrails/policy.toml.
-# Fixtures are synthetic and small.
+# Fixtures are invented and small.
 data/
 *.parquet
 *.feather

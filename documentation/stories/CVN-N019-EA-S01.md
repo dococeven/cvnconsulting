@@ -1,0 +1,38 @@
+# Story `CVN-N019-EA-S01` — Need and governance layer of the repository
+
+**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed) · **wp**: to come · **Issue**: #2 · **State**: not in the tracker yet
+
+> Identifiers only (A0011): no tracker address or link. States and their criteria: `documentation/process/STORY_WORKFLOW.md`.
+
+## Goal
+
+Give the new, public cvnconsulting repository the governance layer of the owner's other governed repositories, adapted to a library of Claude skills, together with its Need. No skill of the library and no application code.
+
+## Scope
+
+- In: the Need `CVN-N019`; the governance layer cloned from `cvntradeAg` and adapted (ADRs A0001 and A0006–A0013, guardrails, CI, hooks, Claude Code settings and skills, process documents, templates).
+- Out: the three founding ADRs A0002–A0004, the Epic documents and the evaluation protocol (later Stories, not created); the GitHub settings (the owner, after merge); the licence (the owner).
+
+## Acceptance criteria
+
+- [ ] The script tests and every `repo-hygiene` check pass, locally and in CI.
+- [ ] The ADR index equals the set of ADR files; all ADRs are `draft`.
+- [ ] No business decision, Story or exception of another project remains in the ADRs, the committee context or the process documents.
+- [ ] No client material, host, key or private string in the repository; the forbidden-strings check has run.
+- [ ] The committee's `plan_review` and `pr_review` are obtained; the evidence block matches the PR's head.
+- [ ] The five conditions of the bootstrap exception (`documentation/process/GITHUB_SETUP.md`) hold and are recorded on the issue.
+
+## Sensitive paths expected
+
+Yes: a committee `pr_review` is required (G5).
+
+## Records
+
+| Item | Value |
+|---|---|
+| Branch | `chore/cvn-n019-ea-s01-bootstrap` |
+| Plan dossier | `documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md` |
+| Plan review | to come |
+| PR | #1 |
+| PR review | to come |
+| Merged | — |

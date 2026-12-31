@@ -10,7 +10,7 @@ This document defines the 14 steps of a Story, the states, the plan dossier rule
 - **State changes go through the governance tooling** (`/story-advance`), each with its verdict and evidence (A0011 invariant 3). A committee session is logged as a meeting before the Story changes state (A0012 invariant 6).
 - **The agent never merges, never pushes to `main`, never writes a waiver.** The owner merges and decides.
 - A PR labelled `docs`, `chore` or `trivial` may have no Story (G1, G2). The labels exempt nothing else: G3–G6 still apply.
-- **Two vocabularies.** `PASSED`, `REJECTED` and `INCONCLUSIVE` are the committee's verdicts on a dossier. `INFEASIBLE`, `KILL`, `INCONCLUSIVE` and `PROMOTE` are the judge's verdicts on a hypothesis (A0002, A0004); no Story state and no committee session sets or changes one (A0012 invariant 7).
+- **Two vocabularies.** `PASSED`, `REJECTED` and `INCONCLUSIVE` are the committee's verdicts on a dossier. `KEEP`, `REWORK` and `REMOVE` are the owner's decisions on a skill, from its evaluation record (Need, section 3); no Story state and no committee session sets or changes one (A0012 invariant 7).
 
 ## The 14 steps
 
@@ -21,7 +21,7 @@ This document defines the 14 steps of a Story, the states, the plan dossier rule
 5. **Verdict** — the verdict block is written with the session id and meeting number. `REJECTED` or `INCONCLUSIVE`: revise and re-run, or the owner writes a waiver. The agent never writes a waiver.
 6. **In progress** — the Story moves to `In progress` (`/story-advance`), only if no other Story is in progress.
 7. **Implementation** — on the branch, within the plan; a departure goes back to the committee.
-8. **Local checks** — once code exists, `/simplify` on the diff first, then `pre-commit run --all-files`, `make lint typecheck test`, `make policy-render`, the forbidden-strings check.
+8. **Local checks** — once code exists, `/simplify` on the diff first, then `pre-commit run --all-files`, `make lint script-tests`, `make policy-render`, the forbidden-strings check.
 9. **Pull request** — title `type(STORY-ID): summary`; body with `Story: <id>`, `Closes #<n>` or `Refs #<n>`, `## Dependencies` when manifests change; the PR template.
 10. **Guardrails and CI** — all required checks (`guardrails` G1–G6, `repo-hygiene`, `qa`) pass, except an expected G5 failure while committee evidence is pending.
 11. **Committee PR review** — if a `sensitive` path changed: `/committee-review` with `review_type: pr_review`; obtain the verdict, put the `committee_review` evidence block in the PR body and check that G5 passes.
@@ -64,7 +64,7 @@ A change of scope during `In progress` through `Tested` that departs from the pl
 ## Plan dossier
 
 - From `documentation/templates/TEMPLATE_plan_dossier.md`, saved as `documentation/reviews/YYYY-MM-DD-<STORY-ID>-<slug>.md`.
-- **Self-contained and public** (A0012 invariant 4): nothing that may not be sent to an external model provider; no host, cluster, key or personal data; no market data, registry content or candidate result other than an approved aggregate (A0009); no content of a private repository.
+- **Self-contained and public** (A0012 invariant 4): nothing that may not be sent to an external model provider; no host, cluster, key or personal data; no client name, client figure, client document or content of a reference case (A0009); no content of a private repository.
 - **Verified facts** cite a link and the date checked, with exact versions. A fact about a data source, its terms of use, a library or a statistical method is verified at its source; a library's behaviour is verified for the pinned version. A fact from memory is a finding.
 - **Departures** from the Need or an ADR are marked `[DEPARTURE Dn]` and listed. An unmarked departure is a blocker.
 - States the ADRs it adds or changes, the dependencies it moves, the risks and rollback, the test plan with negative and positive controls, and whether the PR will touch a `sensitive` path (then a `pr_review` is required at PR time).
@@ -80,7 +80,7 @@ The committee has no tools and fetches nothing: a dossier holds every element it
 |---|---|---|---|
 | `plan_review` dossier | 150–350 | 500 | 5,000 |
 | `pr_review` dossier | 200–350 | 400 | 6,000 |
-| `pr_review` of a critical control (verdict rule, admission gate, registry, custody of sealed data, guardrails) | 300–500 | 600 | 9,000 |
+| `pr_review` of a critical control (guardrails, hygiene checks, evaluation protocol) | 300–500 | 600 | 9,000 |
 | Differential revision (revision 2 and later) | 100–250 | 350 | 4,000 |
 | `COMMITTEE_CONTEXT.md` | 150–200 | 250 | 5,000 |
 | `CLAUDE.md` | 80–120 | 150 | 3,000 |

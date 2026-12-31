@@ -1,4 +1,4 @@
-"""The bootstrap evaluator still judges a PR (plan of ``CVN-N019-EA-S02``, §3.6).
+"""The bootstrap evaluator still judges a PR (plan of ``CVN-N019-EA-S01``, §3.3).
 
 A synthetic PR is built on the bootstrap squash commit, in a temporary clone. The
 evaluator and policy extracted from that commit judge it, through the gate's own
@@ -18,7 +18,10 @@ from scripts.tests import test_rules as rules
 from scripts.tests.test_gate import StubRepo, git
 
 ROOT = Path(__file__).resolve().parents[2]
-BOOTSTRAP = "a81f7a60026517d1b3718a9173d53985971c03d6"  # pragma: allowlist secret (a public commit id)
+# During the bootstrap PR the squash commit does not exist yet: the commit under test stands in for it.
+# The first PR after the merge replaces this line by the full SHA of the squash commit
+# (carried obligation, documentation/process/CLAUDE_CODE_SESSIONS.md).
+BOOTSTRAP = git(ROOT, "rev-parse", "HEAD")
 
 
 class Compatibility:

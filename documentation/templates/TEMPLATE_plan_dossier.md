@@ -2,7 +2,7 @@
 
 **Story**: `<STORY-ID>` (Epic <x> — <name>, Story <xn>) · **wp**: `wp#<n>` · **Issue**: #<n> · **Date**: YYYY-MM-DD · **Revision**: 1
 
-> Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, cluster, key, market data, candidate result other than an approved aggregate, personal data or content of a private repository. Examples use `example.invalid`. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
+> Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, cluster, key, client material, personal data or content of a private repository. Examples use `example.invalid`. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
 >
 > **History.** <one line per revision: what changed and which sessions it answers>
 
@@ -72,7 +72,7 @@
 1. <committed tests: one negative and one positive control per rule>
 2. <one-shot proofs, recorded in the PR>
 
-No test reads real market data or sealed data, calls the network or needs a real key.
+No test reads client material, calls the network or needs a real key.
 
 ## 8. Success criteria
 

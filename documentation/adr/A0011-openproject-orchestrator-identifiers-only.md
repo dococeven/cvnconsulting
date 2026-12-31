@@ -1,4 +1,4 @@
-# A0011 — OpenProject is the orchestrator; identifiers only; the laboratory never contacts it
+# A0011 — OpenProject is the orchestrator; identifiers only; the repository never contacts it
 
 **Status**: draft
 **Date**: 2026-12-26
@@ -8,7 +8,7 @@
 
 ## Decision
 
-OpenProject tracks the Need, the Epics and the Stories; GitHub holds code and reviews; they are linked by identifiers only. The laboratory's code has no OpenProject client, credential or address.
+OpenProject tracks the Need, the Epics and the Stories; GitHub holds code and reviews; they are linked by identifiers only. The repository's code has no OpenProject client, credential or address.
 
 ## Invariants
 
@@ -22,7 +22,7 @@ OpenProject tracks the Need, the Epics and the Stories; GitHub holds code and re
 
 ## Alternatives rejected
 
-GitHub Issues as tracker (splits the owner's portfolio); a tracker client in the laboratory (a credential next to the judge for no research benefit).
+GitHub Issues as tracker (splits the owner's portfolio); a tracker client in the repository (a credential next to client material for no benefit).
 
 ## Consequences
 
@@ -36,4 +36,4 @@ Superseding ADR.
 
 - [ADR index](index.md)
 - `documentation/process/GOVERNANCE_TOOLING.md`
-- Plan dossier `documentation/reviews/ (bootstrap plan of CVN-N019-EA-S01, to come)`
+- Plan dossier `documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md`

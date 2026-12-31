@@ -18,7 +18,7 @@
 1. <a code or configuration invariant, checkable by reading the repository, naming its check (CI rule, test)>
 2. <a process invariant, marked *(process: <proof artefact>)*>
 
-Patterns, versions, parameters and file formats live in `.github/guardrails/policy.toml`, the campaign charter or configuration; refer to them, do not copy them (A0001 invariant 5).
+Patterns, versions, parameters and file formats live in `.github/guardrails/policy.toml` or configuration; refer to them, do not copy them (A0001 invariant 5).
 
 ## Alternatives rejected
 

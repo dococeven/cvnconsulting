@@ -24,7 +24,7 @@ Direct commits for small changes (hide changes from review); a lighter process (
 
 ## Consequences
 
-Overhead on trivial changes, mitigated by label exemptions. The process governs the laboratory's code; a campaign has its own, stricter lifecycle (A0002, A0004).
+Overhead on trivial changes, mitigated by label exemptions. The process governs the repository; the life of a skill has its own rules (Need, section 3).
 
 ## Rollback
 
@@ -34,4 +34,4 @@ Lighten gates through a superseding ADR; the PR-only rule stays.
 
 - [ADR index](index.md)
 - `documentation/process/STORY_WORKFLOW.md`
-- Plan dossier `documentation/reviews/ (bootstrap plan of CVN-N019-EA-S01, to come)`
+- Plan dossier `documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md`

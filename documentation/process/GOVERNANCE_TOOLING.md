@@ -1,6 +1,6 @@
 # Governance tooling: OpenProject and the expert committee
 
-Applies A0011 and A0012. This repository is public; the tracker and the review tooling are private. This page says how the two are connected without leaking anything. The laboratory's **code** never depends on the tooling: it has no tracker client, credential or address (A0011), and no committed file names the tooling or where it lives.
+Applies A0011 and A0012. This repository is public; the tracker and the review tooling are private. This page says how the two are connected without leaking anything. The repository's **code** never depends on the tooling: it has no tracker client, credential or address (A0011), and no committed file names the tooling or where it lives.
 
 ## Model
 
@@ -26,7 +26,7 @@ this repository (public)                 owner's machine                      pr
 ## Tracker
 
 - Tracker: OpenProject, project **`cvnconsulting`** (`OP_PROJECT ?= cvnconsulting` in the `Makefile`).
-- One Need, `CVN-N019`; seven Epics, `CVN-N019-EA` to `CVN-N019-EG`; Stories belong to Epics.
+- One Need, `CVN-N019`; five Epics proposed, `CVN-N019-EA` to `CVN-N019-EE`; Stories belong to Epics.
 - Each of them is a work package (`wp#<n>`) and has one GitHub issue in this repository, titled `[Need]`, `[Epic]` or `[Story]`, then its identifier (A0011 invariant 6).
 - Only identifiers appear in this repository: ids, `wp#<n>`, `meeting#<n>`, issue numbers. No tracker address, link or screenshot (A0011 invariant 1).
 
@@ -75,7 +75,7 @@ Also, once per machine: create `.forbidden-strings` (git-ignored), one string pe
 `make obs-check` runs `scripts/gov.sh obs-check`, which runs `scripts/gov_probe.py` around the command `GOV_OBS_CHECK`:
 
 1. `gov_probe.py` generates the `probe_id` (a random UUID) and calls `GOV_OBS_CHECK [ARGS] --probe-id <uuid>` from `GOV_DIR`, under an outer timeout of 75 s (`GOV_OBS_TIMEOUT`).
-2. The command emits one synthetic `governance_probe` event carrying that `probe_id` through the collector, with the service name `cvnconsulting-governance` (set in the owner's `.governance.mk`): a probe is never counted as an event of the laboratory (A0013 invariant 3).
+2. The command emits one synthetic `governance_probe` event carrying that `probe_id` through the collector, with the service name `cvnconsulting-governance` (set in the owner's `.governance.mk`): a probe is never counted as an event of the library (A0013 invariant 3).
 3. The command queries Loki for that `probe_id` until found or until its own timeout of 60 s.
 4. It exits 0 and prints `event=governance_probe result=found probe_id=<the same uuid>` only when the event was read back. Otherwise it exits non-zero.
 
@@ -99,7 +99,7 @@ Once every capability is configured, `/create-story`, `/story-advance` and `/com
 - Run governance targets only inside the `create-story`, `story-advance` and `committee-review` skills, which are user-invoked and ask for the owner's approval before any write.
 - Never read, print or copy anything from the governance checkout other than the verdict fields of a session.
 - Evidence strings contain PR numbers, commit SHAs, session ids and meeting numbers. No addresses.
-- Never send market data, registry content or a candidate result to the committee: dossiers hold approved aggregates only (A0012 invariant 4).
+- Never send client material to the committee: no client name, client figure, client document or content of a reference case (A0012 invariant 4).
 
 ## Threats considered
 
@@ -108,7 +108,7 @@ Once every capability is configured, `/create-story`, `/story-advance` and `/com
 | A workflow change or a fork pull request exfiltrates the tracker key | No secret exists in this repository's GitHub settings; no workflow contacts the tracker |
 | The address leaks through a commit, PR body or pasted log | Identifiers-only rule, output masking, `forbidden-strings` hook, CodeRabbit instruction |
 | The coding agent reads the key | Key lives outside this working tree; `.claude/settings.json` denies reading `.governance.mk`, `.env` and `.forbidden-strings` |
-| A dossier sent to an LLM provider contains private data or market data | Dossiers are public documents by construction (A0012 invariant 4) |
+| A dossier sent to an LLM provider contains private data or client material | Dossiers are public documents by construction (A0012 invariant 4) |
 | Private prompts or reference material become public | Session records stay in the governance checkout and in the tracker |
 | The key is stolen from the owner's machine | Dedicated tracker account limited to this project, not an administrator account; key rotated on suspicion |
 

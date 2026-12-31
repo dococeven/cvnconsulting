@@ -71,36 +71,26 @@ reviews:
     - path: "documentation/adr/**"
       instructions: >-
         ADRs state decisions and invariants only; patterns, versions, parameters
-        and file formats belong in policy.toml, the campaign charter or
-        configuration. Check that every invariant is either checkable in the
+        and file formats belong in policy.toml or configuration. Check that every invariant is either checkable in the
         repository or marked *(process)* with its proof, that a change of an
         ADR comes with documentation/adr/index.md and
         documentation/process/COMMITTEE_CONTEXT.md (G4), and that a changed
         decision of an `active` ADR is superseded by a new ADR rather than
         rewritten; a `draft` ADR may be amended in place when its History line
         names the Story and the decision (A0001 invariant 2).
-    - path: "src/cvnconsulting/**"
+    - path: "skills/**"
       instructions: >-
-        Check the A0002, A0003 and A0004 rules: the verdict is computed by code
-        from registry inputs and never copied from a model output; code that
-        agents call never imports the data layer and never reads market data,
-        the registry or access logs; strategy code returns target positions
-        only and never computes returns, costs or performance; positions at a
-        decision time depend only on data available at that time (truncation
-        test); the trial debit is atomic and precedes evaluation; sealed
-        confirmation data is opened once, by the data reader; the verdict set
-        is INFEASIBLE, KILL, INCONCLUSIVE, PROMOTE. No order endpoint, trading
-        client or venue credential anywhere.
+        A skill is a procedure: when it loads and when it does not, inputs,
+        steps, output. It never invents a figure, a source or a quotation, and
+        a missing input stops it with a question (A0007). It refers to the
+        foundation for voice, charter and glossary and never copies them.
     - path: "**"
       instructions: >-
         Allowed hosts in this repository are public documentation sites in
         citations, example.invalid in examples, and the registries and code
         hosts that pins require (mcr.microsoft.com, pypi.org, github.com).
-        One exception (A0009): api.anthropic.com, as the constant destination
-        in client.py; its test, the ADR and the dossiers may name it.
         Flag any other host name, any key or token, any personal name or
         e-mail address, and any mention of another private system. Flag any
-        market data file, registry content, access log or candidate result
-        that is not an approved aggregate: fixtures are synthetic. Never
-        suggest a test that needs real market data, sealed data, a network
-        call or a real key.
+        client name, client figure, client document or content of a reference
+        case: examples are invented. Never suggest a test that needs client
+        material, a network call or a real key.
