@@ -32,7 +32,7 @@ Yes: a committee `pr_review` is required (G5).
 |---|---|
 | Branch | `chore/cvn-n019-ea-s01-bootstrap` |
 | Plan dossier | `documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md` |
-| Plan review | revision 4: `REJECTED`, session `4b45fd97` (B1); revision 5 to come |
+| Plan review | revision 4: `REJECTED`, session `4b45fd97` (`meeting#319`); revision 5: `PASSED`, session `996dd812` (`meeting#320`) |
 | PR | #1 |
 | PR review | to come |
 | Merged | — |

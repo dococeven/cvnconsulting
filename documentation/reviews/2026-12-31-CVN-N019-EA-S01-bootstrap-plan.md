@@ -276,9 +276,9 @@ The rest of the change is this plan, the committee context and the Story's recor
 
 ## Verdict
 
-**Verdict**:
+**Verdict**: `PASSED` · **Date**: 2026-12-31 · **Committee session**: `996dd812` · **Meeting**: `meeting#320`
 
-**Blockers**:
+**Blockers**: none
 
 **Owner decision**:
 
