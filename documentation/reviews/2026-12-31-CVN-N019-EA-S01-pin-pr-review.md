@@ -100,10 +100,10 @@ Full diff: `git diff be08dff37ba1903fd1214a3bf45e39d44d6681d1 ee95bb4295baf858ce
 
 ## Verdict
 
-**Verdict**:
+**Verdict**: `PASSED` · **Date**: 2026-12-31 · **Committee session**: `bd33122d` · **Meeting**: `meeting#324`
 
-**Blockers**:
+**Blockers**: none
 
-**Owner decision**:
+**Owner decision**: D1 accepted on 2026-12-31, for the merge of PR #1 only. A0010 is unchanged; every later merge is a squash merge.
 
 **Waiver**:
