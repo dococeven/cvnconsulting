@@ -193,9 +193,9 @@ The review covers the plan. The conformity of the files with it is the subject o
 
 ## Verdict
 
-**Verdict**:
+**Verdict**: `REJECTED` · **Date**: 2026-12-31 · **Committee session**: `4b45fd97` · **Meeting**: not registered yet
 
-**Blockers**:
+**Blockers**: B1 — D1 and D2 lack an explicit owner decision
 
 **Owner decision**:
 
