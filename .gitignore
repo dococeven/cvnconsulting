@@ -11,6 +11,9 @@ local/
 # only: the enforced list is private_file_patterns in .github/guardrails/policy.toml.
 # Fixtures are invented and small.
 data/
+*.docx
+*.pptx
+*.pdf
 *.parquet
 *.feather
 *.arrow

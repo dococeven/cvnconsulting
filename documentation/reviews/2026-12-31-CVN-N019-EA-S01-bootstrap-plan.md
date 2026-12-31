@@ -1,10 +1,10 @@
 # Plan — `CVN-N019-EA-S01` — Need and governance layer of the repository
 
-**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: to come · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 1
+**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: to come · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 2
 
 > Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, cluster, key, client material, personal data or content of a private repository. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
 >
-> **History.** Revision 1: first version, written after the implementation (D1).
+> **History.** Revision 1: first version, written after the implementation (D1); never submitted to the committee. Revision 2: after a technical pre-review without committee verdict, Word, PowerPoint and PDF files are refused (§3.2) and K3 of the Need states what each check covers (§3.4).
 
 ## 1. Goal and scope
 
@@ -54,6 +54,7 @@
 | Type check, `pytest`, bench image and M0 commands; their hook and CI steps | Removed | No `src/`, no `tests/` |
 | Sensitive paths `tests/contract/`, `tests/controls/`, `anchors/anchors.txt` | Removed | These paths do not exist |
 | Private file patterns of batch and attempt records | Removed | No bench |
+| Private file patterns of Word, PowerPoint and PDF files | **Added**, with tests | The usual formats of client material; a public template would need an explicit exception |
 | Allowed dependencies | `ruff` only | Nothing else is used |
 | Check that the founding ADRs exist, and its test | Removed | A0002–A0004 were the laboratory's; to restore with the three founding ADRs |
 | Exception of A0009 for the address of the model provider | Removed | No code calls a model |
@@ -63,6 +64,17 @@
 ### 3.3 Compatibility test of the gate
 
 `scripts/tests/test_gate_compatibility.py` checks that the evaluator of the bootstrap commit accepts a compliant PR and refuses one without evidence. The squash commit does not exist before the merge, so `BOOTSTRAP` is the commit under test (`git rev-parse HEAD`). The first PR after the merge pins the full SHA of the squash commit; until then the test does not prove compatibility across versions. `repo-hygiene` keeps `fetch-depth: 0` for it.
+
+### 3.4 What protects client material
+
+| Check | At commit | In CI | Limit |
+|---|---|---|---|
+| Secret scan | yes | yes | Secrets, not client names |
+| `private_files` | yes | yes | File names, not content |
+| Forbidden strings | yes, private list | **no** | A public workflow must not hold the list; the hook refuses without it |
+| Owner review | — | on the PR | The only control of the meaning of a text |
+
+The first commits were published before the forbidden-strings check could run. The owner creates the list, then checks the tree and the commits already published before the merge.
 
 ## 4. ADR check
 
@@ -80,7 +92,7 @@ Runtime: none. Development: `ruff==0.17.8`, the linter of the scripts.
 | R1 | A rule of the laboratory survives and misleads a review | Search for its vocabulary; owner reading; committee review |
 | R2 | A removed control is needed later | §3.2 lists each one; the founding ADR check is a carried obligation |
 | R3 | The compatibility test is never pinned | Carried obligation of the next PR |
-| R4 | Client material enters the repository | `private_files`, local forbidden-strings hook, owner review |
+| R4 | Client material enters the repository | The four controls of §3.4; a client name in a Markdown file is caught only by the last two |
 
 **Rollback.** Close the PR; `main` holds only the README.
 
@@ -116,7 +128,8 @@ No test reads client material, calls the network or needs a real key.
 
 1. Is the reduction of the controls (§3.2) justified, item by item?
 2. Is the temporary reference of the compatibility test (§3.3) acceptable until the next PR?
-3. Can the plan be accepted although the implementation came first (D1)?
+3. Are the controls of client material (§3.4) sufficient, given that the private list stays out of CI?
+4. Can the plan be accepted with the departures D1 and D2?
 
 ---
 

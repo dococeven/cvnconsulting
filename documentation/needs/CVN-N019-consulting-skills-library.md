@@ -54,7 +54,7 @@ A candidate that fails a condition is recorded with the reason and costs nothing
 |---|---|---|
 | K1 | Every released skill has a prior evaluation against the baseline, on at least three reference cases, with grid and margin dated before the run. | The evaluation record of each skill; reconciliation of the released skills with the records. |
 | K2 | Every skill loads when it should and not otherwise. | A fixed set of requests per skill, with and without the need for it; both rates reported. |
-| K3 | No client material in the repository. | A hygiene check at commit and in CI on a private list of forbidden strings; fixtures invented or rewritten. |
+| K3 | No client material in the repository. | In CI and at commit: a secret scan and a refusal of private file types (data, logs, archives, Word, PowerPoint, PDF). At commit only, on the owner's machine: a search for a private list of forbidden strings, which never enters a public workflow. No check reads the meaning of a text: the owner reviews every example, invented or rewritten. |
 | K4 | Voice, charter and glossary have one home. | A check that no skill repeats a rule of the foundation. |
 | K5 | The library serves real work. | Ten real deliverables produced with it. For each: the owner's time and the corrections made, beside the owner's estimate without it. Descriptive. |
 | K6 | One source installs in every Claude client the owner uses. | An installation test per client, repeated at each release. |

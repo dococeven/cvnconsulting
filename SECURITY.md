@@ -14,7 +14,7 @@ The main risk is client material reaching this public repository, or a model pro
 
 | Threat | Controls |
 |---|---|
-| Client material is committed to this public repository | Reference cases, accepted deliverables and correction logs live outside the working tree; ignore rules; `private_files` in CI, which fails on data files and logs, even force-added; local forbidden-strings hook; invented examples only (A0009) |
+| Client material is committed to this public repository | Reference cases, accepted deliverables and correction logs live outside the working tree; ignore rules; `private_files` in CI, which fails on data files, logs, Word and PowerPoint documents and PDFs, even force-added; local forbidden-strings hook; invented examples only (A0009) |
 | Client material is sent to a model provider in a committee dossier | Dossiers are public documents by construction (A0012 invariant 4) |
 | A skill invents a figure, a source or a quotation in a deliverable | A missing input stops the skill (A0007); a person signs every deliverable (Need, section 5) |
 | A compromised or changed dependency reads private files | Exact pins and hashes in `uv.lock`; allowed list in `policy.toml`; updates only through a reviewed PR with `## Dependencies`; vulnerability audit (A0006) |

@@ -240,6 +240,14 @@ class PrivateFilesTest(TempTree):
         self.assertEqual(hygiene.check_private_files(ROOT, bad, POLICY), bad)
         self.assertEqual(hygiene.check_private_files(ROOT, good, POLICY), [])
 
+    def test_office_documents_and_pdf(self) -> None:
+        extensions = "doc docx docm dot dotx dotm ppt pptx pptm pot potx potm pps ppsx ppsm pdf".split()
+        bad = [f"examples/note.{extension}" for extension in extensions]
+        bad += ["note.pdf", "skills/deck/assets/SLIDES.PPTX", "documentation/Dossier.Docx"]
+        good = ["examples/note.md", "documentation/pdf.md", "skills/docx/SKILL.md", "scripts/build_pptx.py", "examples/note.pdf.md"]
+        self.assertEqual(hygiene.check_private_files(ROOT, bad, POLICY), bad)
+        self.assertEqual(hygiene.check_private_files(ROOT, good, POLICY), [])
+
     def test_a_force_added_file_is_seen(self) -> None:
         self.write(".gitignore", "*.parquet\n")
         self.write("bars.parquet", "synthetic")

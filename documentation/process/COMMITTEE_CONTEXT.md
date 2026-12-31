@@ -1,6 +1,6 @@
 # cvnconsulting — committee review context
 
-**Context**: `cvnconsulting` · **Version**: 1 · **Date**: 2026-12-31 · **Source**: Need `CVN-N019` (draft), ADRs A0001 and A0006–A0013 (draft)
+**Context**: `cvnconsulting` · **Version**: 2 · **Date**: 2026-12-31 · **Source**: Need `CVN-N019` (draft), ADRs A0001 and A0006–A0013 (draft)
 
 > **What this file is.** The review context of the cvnconsulting repository: everything a committee expert needs to judge a dossier, in one self-contained file. It is given to the committee ahead of each dossier and depends on no file of another repository. It is public, like the dossiers (A0012 invariant 4): no client name, client figure, client document or content of a reference case.
 >
@@ -120,7 +120,7 @@ The main risk is client material reaching a public repository or a model provide
 
 | Threat | Controls |
 |---|---|
-| Client material is committed | Reference cases outside the working tree; ignore rules; `private_files` in CI; local forbidden-strings hook; invented examples only (A0009) |
+| Client material is committed | Reference cases outside the working tree; ignore rules; `private_files` in CI (data, logs, archives, Word, PowerPoint, PDF); local forbidden-strings hook; invented examples only (A0009) |
 | Client material is sent to a model provider in a dossier | Dossiers are public by construction (A0012 invariant 4) |
 | A skill invents a figure or a source in a deliverable | A missing input stops the skill (A0007); a person signs every deliverable (Need, section 5) |
 | A skill is kept without a gain | Baseline, blind scoring and margin fixed before the run (Need, K1) |

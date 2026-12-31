@@ -15,7 +15,7 @@ No secret, real host name, cluster name, account identifier, key or personal ide
 1. `.env`, `local/`, database files and data files are git-ignored; only `env.example` with fake values is committed.
 2. Pre-commit runs secret detection with a committed baseline, private-key detection and the forbidden-strings hook.
 3. Examples use `example.invalid`.
-4. Test fixtures and examples are invented or written by hand, never cut from a client document *(process: owner review; the `private_files` check of CI fails on a committed data file)*.
+4. Test fixtures and examples are invented or written by hand, never cut from a client document *(process: owner review; the `private_files` check of CI fails on a committed data file, Word or PowerPoint document or PDF)*.
 5. CI checks that no secret and no private file is tracked (`secrets_scan`, `private_files`), independently of local hooks.
 6. The repository publishes only procedures, templates, code, invented examples and evaluation aggregates. An evaluation result is published only as an aggregate that names no client and no case *(process: owner review on the PR)*.
 
