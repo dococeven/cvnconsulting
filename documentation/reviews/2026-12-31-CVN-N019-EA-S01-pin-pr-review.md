@@ -1,7 +1,7 @@
 # PR review — `CVN-N019-EA-S01` — PR #5 — Pin the compatibility test to the bootstrap commit
 
 **Story**: `CVN-N019-EA-S01` · **PR**: #5 · **Plan**: `documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md` · **Date**: 2026-12-31 · **Revision**: 1 · **Size**: 109 lines, ~1,800 tokens (below the target: three files change)
-**Reviewed base**: `be08dff37ba1903fd1214a3bf45e39d44d6681d1` · **Reviewed content**: commit `ee95bb4295baf858ce80d0ea001f111c5fdbbfc9`. The next commit adds this dossier with no other change; it is the evidence block's `reviewed_head_sha` (the PR head commit, not the synthetic merge commit)
+**Reviewed base**: `be08dff37ba1903fd1214a3bf45e39d44d6681d1` · **Reviewed content**: commit `ee95bb4295baf858ce80d0ea001f111c5fdbbfc9`. The commits after it change this dossier only; the last one is the evidence block's `reviewed_head_sha` (the PR head commit, not the synthetic merge commit)
 
 > Self-contained and public (A0012 invariant 4). The text above `## Verdict` is digested into the `committee_review` evidence block (`dossier_sha256`): after the review, only the verdict block may change. Any other change, a new commit, a merge from the base branch or a rebase invalidates the evidence and needs a new review.
 
@@ -66,7 +66,7 @@ No test reads client material, calls the network or needs a real key.
 ```diff
 @@ -1,6 +1,6 @@
  """The bootstrap evaluator still judges a PR (plan of ``CVN-N019-EA-S01``, §3.3).
- 
+
 -A synthetic PR is built on the bootstrap squash commit, in a temporary clone. The
 +A synthetic PR is built on the bootstrap commit of ``main``, in a temporary clone. The
  evaluator and policy extracted from that commit judge it, through the gate's own
@@ -74,7 +74,7 @@ No test reads client material, calls the network or needs a real key.
  never the gate's exit code, which turns every error into 1.
 @@ -18,10 +18,9 @@ from scripts.tests import test_rules as rules
  from scripts.tests.test_gate import StubRepo, git
- 
+
  ROOT = Path(__file__).resolve().parents[2]
 -# During the bootstrap PR the squash commit does not exist yet: the commit under test stands in for it.
 -# The first PR after the merge replaces this line by the full SHA of the squash commit
@@ -83,12 +83,12 @@ No test reads client material, calls the network or needs a real key.
 +# The commit that brought the bootstrap PR (#1) to `main`: a merge commit, not a squash
 +# (documentation/stories/CVN-N019-EA-S01.md). Never moved to a later commit.
 +BOOTSTRAP = "be08dff37ba1903fd1214a3bf45e39d44d6681d1"  # pragma: allowlist secret (a public commit id)
- 
- 
+
+
  class Compatibility:
 ```
 
-Full diff: `git diff be08dff37ba1903fd1214a3bf45e39d44d6681d1 ee95bb4295baf858ce80d0ea001f111c5fdbbfc9`, SHA-256 of its output `7d5b1a63d7ea19896eec33b43fc8f210abe917bca24690feee1f967ea636ad43`. This dossier is not in it: the next commit adds it.
+Full diff: `git diff be08dff37ba1903fd1214a3bf45e39d44d6681d1 ee95bb4295baf858ce80d0ea001f111c5fdbbfc9`, SHA-256 of its output `7d5b1a63d7ea19896eec33b43fc8f210abe917bca24690feee1f967ea636ad43`. This dossier is not in it: the next commits add it.
 
 ## 7. Question for the committee
 
