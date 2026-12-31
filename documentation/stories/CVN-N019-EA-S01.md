@@ -34,5 +34,6 @@ Yes: a committee `pr_review` is required (G5).
 | Plan dossier | `documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md` |
 | Plan review | revision 4: `REJECTED`, session `4b45fd97` (`meeting#319`); revision 5: `PASSED`, session `996dd812` (`meeting#320`) |
 | PR | #1 |
-| PR review | to come |
-| Merged | — |
+| PR review | `PASSED`, session `9be92727` (`meeting#323`) |
+| Merged | 2026-12-31, commit `be08dff37ba1903fd1214a3bf45e39d44d6681d1`. **Departure from A0010, invariant 1**: a merge commit instead of a squash merge. Its tree is that of the PR's final head, `d199b3cb98c58e01e09c25404750af4abb66a945` |
+| After the merge | the compatibility test is pinned to that commit by the next PR; the GitHub settings are for the owner to apply |
