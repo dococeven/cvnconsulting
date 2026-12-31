@@ -1,0 +1,50 @@
+[project]
+name = "cvnconsulting"
+version = "0.0.0"
+description = "Claude skills for the consulting practice"
+requires-python = "==3.14.11"
+# None: a runtime dependency provides a module that src/ imports (A0006 invariant 5).
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "ruff==0.17.8",
+]
+
+[tool.uv]
+package = false
+required-version = "==0.14.0"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+exclude = ["scripts/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C901", "PLR0912", "PLR0915", "BLE001", "S110", "T20", "TID251"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-branches = 12
+max-statements = 50
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["TID251"]
+# The governance scripts keep the two exception rules only (A0007 invariant 6).
+"scripts/**" = ["E", "F", "I", "B", "UP", "C901", "PLR0912", "PLR0915", "T20", "TID251"]
+
+# src/ reads no environment variable and opens no connection: no key and no client material can leave.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"logging".msg = "use cvnconsulting.log.log_event (A0008)"
+"os.environ".msg = "src/ reads no environment variable (A0009)"
+"os.getenv".msg = "src/ reads no environment variable (A0009)"
+"asyncio".msg = "no network in src/ (A0009)"
+"ftplib".msg = "no network in src/ (A0009)"
+"http".msg = "no network in src/ (A0009)"
+"smtplib".msg = "no network in src/ (A0009)"
+"socket".msg = "no network in src/ (A0009)"
+"ssl".msg = "no network in src/ (A0009)"
+"urllib".msg = "no network in src/ (A0009)"

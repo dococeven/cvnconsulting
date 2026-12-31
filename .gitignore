@@ -1,0 +1,45 @@
+# Private local files: never committed. local/ holds development material only;
+# client material lives outside the working tree (A0009).
+local/
+.env
+.env.*
+.forbidden-strings
+.governance.mk
+.claude/settings.local.json
+
+# Client material and data files: never in this repository (A0009). For convenience
+# only: the enforced list is private_file_patterns in .github/guardrails/policy.toml.
+# Fixtures are invented and small.
+data/
+*.docx
+*.pptx
+*.pdf
+*.parquet
+*.feather
+*.arrow
+*.csv
+*.jsonl
+*.log
+
+# Databases
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS and editors
+.DS_Store
