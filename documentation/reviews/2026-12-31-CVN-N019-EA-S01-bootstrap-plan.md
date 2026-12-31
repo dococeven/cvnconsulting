@@ -1,10 +1,10 @@
 # Plan — `CVN-N019-EA-S01` — Need and governance layer of the repository
 
-**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: to come · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 2
+**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: `wp#321` · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 3
 
 > Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, cluster, key, client material, personal data or content of a private repository. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
 >
-> **History.** Revision 1: first version, written after the implementation (D1); never submitted to the committee. Revision 2: after a technical pre-review without committee verdict, Word, PowerPoint and PDF files are refused (§3.2) and K3 of the Need states what each check covers (§3.4).
+> **History.** Revision 1: first version, written after the implementation (D1); never submitted to the committee. Revision 2: after a technical pre-review without committee verdict, Word, PowerPoint and PDF files are refused (§3.2) and K3 of the Need states what each check covers (§3.4). Revision 3: the Need, the Epic and the Story are in the tracker; the question of the identifier is closed (§2).
 
 ## 1. Goal and scope
 
@@ -29,6 +29,7 @@
 1. The pinned SHAs are those of their tags: `actions/checkout` v7.0.1 (<https://github.com/actions/checkout/releases/tag/v7.0.1>), `actions/setup-python` v7.1.0 (<https://github.com/actions/setup-python/releases/tag/v7.1.0>), `pre-commit-hooks` v6.0.0 (<https://github.com/pre-commit/pre-commit-hooks/releases/tag/v6.0.0>), `detect-secrets` v1.5.0 (<https://github.com/Yelp/detect-secrets/releases/tag/v1.5.0>).
 2. `ruff` 0.17.8 is published on PyPI and not yanked (<https://pypi.org/project/ruff/0.17.8/>).
 3. The base of the PR, `52f88277bcf00eac7eaa6b971fd938c40b278078`, holds `README.md` only (`git ls-tree -r --name-only`): no policy.
+4. The tracker project `cvnconsulting` holds the Need (`wp#319`), the Epic (`wp#320`), this Story (`wp#321`) and the versions M0 to M3. A search for `CVN-N019` across the tracker's projects returned nothing before their creation.
 
 **Assumed (not re-verified):**
 - The devcontainer image digest and the hashes of `.github/*-requirements.txt`, unchanged from `cvntradeAg`.
@@ -36,7 +37,7 @@
 
 **Could not verify** (owner, before the merge; stop rule: no merge without them):
 - The forbidden-strings check: this clone has no `.forbidden-strings`.
-- `make obs-check` and the tracker capabilities: this clone has no `.governance.mk`.
+- `make obs-check` and the governance capabilities: this clone has no `.governance.mk`.
 
 ## 3. Approach
 
@@ -114,15 +115,14 @@ No test reads client material, calls the network or needs a real key.
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q1 | Is `CVN-N019` the final identifier? | Confirm in the tracker before the merge: the id is in every file |
-| Q2 | Licence | Decide by M3 at the latest (Need, section 6) |
+| Q1 | Licence | Decide by M3 at the latest (Need, section 6) |
 
 ## 10. Departures
 
 | # | Departure | Where |
 |---|---|---|
 | D1 | **[DEPARTURE D1]** The implementation and the PR preceded this plan and its review (A0010, `STORY_WORKFLOW.md` steps 3 to 7) | §3.1 |
-| D2 | **[DEPARTURE D2]** Work started without the Story in the tracker and without `make obs-check` (A0013 invariant 1): the tooling is not wired on this clone | §2 |
+| D2 | **[DEPARTURE D2]** Work started without the Story in the tracker, where it was created afterwards, and without `make obs-check` (A0013 invariant 1), still not run: the tooling is not wired on this clone | §2 |
 
 ## 11. Question for the committee
 

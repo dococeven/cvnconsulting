@@ -1,6 +1,6 @@
 # Story `CVN-N019-EA-S01` — Need and governance layer of the repository
 
-**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed) · **wp**: to come · **Issue**: #2 · **State**: not in the tracker yet
+**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed, `wp#320`, #4) · **wp**: `wp#321` · **Issue**: #2 · **State**: New
 
 > Identifiers only (A0011): no tracker address or link. States and their criteria: `documentation/process/STORY_WORKFLOW.md`.
 

@@ -1,6 +1,6 @@
 # CVN-N019 — Skills library for the consulting practice
 
-**need_id**: `CVN-N019` (provisional, until the tracker assigns it) · **wp**: to come · **Issue**: to come
+**need_id**: `CVN-N019` · **wp**: `wp#319` · **Issue**: #3
 **Status**: `draft`
 **Created**: 2026-12-31
 **Owner**: the repository owner
@@ -102,7 +102,6 @@ Founding decisions to write as ADRs:
 
 Open, for the owner:
 
-- Need identifier.
 - Licence. Without one, the public repository grants no right of reuse; the decision is due at M3 at the latest.
 - Language of the skills. Deliverables exist in French and in English.
 - The task of M0. Recommendation: the deck on the charter, because its handover note and scripts already exist and give the strongest baseline.
