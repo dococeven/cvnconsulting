@@ -1,10 +1,10 @@
 # Plan — `CVN-N019-EA-S01` — Need and governance layer of the repository
 
-**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: `wp#321` · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 4
+**Story**: `CVN-N019-EA-S01` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: `wp#321` · **Issue**: #2 · **Date**: 2026-12-31 · **Revision**: 5
 
 > Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, cluster, key, client material, personal data or content of a private repository. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
 >
-> **History.** Revision 1: first version, written after the implementation (D1); never submitted to the committee. Revision 2: after a technical pre-review without committee verdict, Word, PowerPoint and PDF files are refused (§3.2) and K3 of the Need states what each check covers (§3.4). Revision 3: the Need, the Epic and the Story are in the tracker; the question of the identifier is closed (§2). Revision 4, the first one submitted: evidence for a reader without the repository (§2, §3.5, §3.6); the deny rules are stated as extended, not unchanged (§3.2); known gaps of `private_files` stated (§3.4); a sentence of the laboratory removed from A0008 and the ADR dates corrected.
+> **History.** Revision 1: first version, written after the implementation (D1); never submitted to the committee. Revision 2: after a technical pre-review without committee verdict, Word, PowerPoint and PDF files are refused (§3.2) and K3 of the Need states what each check covers (§3.4). Revision 3: the Need, the Epic and the Story are in the tracker; the question of the identifier is closed (§2). Revision 4, the first one submitted: evidence for a reader without the repository (§2, §3.5, §3.6); the deny rules are stated as extended, not unchanged (§3.2); known gaps of `private_files` stated (§3.4); a sentence of the laboratory removed from A0008 and the ADR dates corrected. `REJECTED`, manual session `4b45fd97`. Revision 5 answers that session (§12): decision of the owner on D1 and D2 (§9), manifest (§3.7), full criteria and conditions (§8), `.xlsm` and `.xlsb` refused.
 
 ## 1. Goal and scope
 
@@ -33,7 +33,7 @@
 3. The base of the PR, `52f88277bcf00eac7eaa6b971fd938c40b278078`, holds `README.md` only (`git ls-tree -r --name-only`): no policy.
 4. The tracker project `cvnconsulting` holds the Need (`wp#319`), the Epic (`wp#320`), this Story (`wp#321`) and the versions M0 to M3. A search for `CVN-N019` across the tracker's projects returned nothing before their creation.
 5. The source of the clone is `cvntradeAg` at `a623894fbc05fe306b26d8ab405c013ceb1c6c5d`, a public repository. The comparison of §3.5 was made file by file against that commit.
-6. CI on the PR's head `2d4daa2aa865cabb6d6bfffa0c68214f068e4102`, before this revision: `qa` and `repo-hygiene` pass; `guardrails` fails (§3.6).
+6. CI on the PR's head `2d4daa2aa865cabb6d6bfffa0c68214f068e4102`, before revision 4: `qa` and `repo-hygiene` pass; `guardrails` fails (§3.6). The final head's results belong to the `pr_review`.
 
 **Assumed (not re-verified):**
 - The devcontainer image digest and the hashes of `.github/*-requirements.txt`, unchanged from `cvntradeAg`.
@@ -59,7 +59,7 @@
 | Type check, `pytest`, bench image and M0 commands; their hook and CI steps | Removed | No `src/`, no `tests/` |
 | Sensitive paths `tests/contract/`, `tests/controls/`, `anchors/anchors.txt` | Removed | These paths do not exist |
 | Private file patterns of batch and attempt records | Removed | No bench |
-| Private file patterns of Word, PowerPoint and PDF files | **Added**, with tests | The usual formats of client material; a public template would need an explicit exception |
+| Private file patterns of Word, PowerPoint, PDF and Excel `.xlsm`/`.xlsb` files | **Added**, with tests | The usual formats of client material; a public template would need an explicit exception |
 | Allowed dependencies | `ruff` only | Nothing else is used |
 | Check that the founding ADRs exist, and its test | Removed | A0002–A0004 were the laboratory's; to restore with the three founding ADRs |
 | Exception of A0009 for the address of the model provider | Removed | No code calls a model |
@@ -75,11 +75,11 @@
 | Check | At commit | In CI | Limit |
 |---|---|---|---|
 | Secret scan | yes | yes | Secrets, not client names |
-| `private_files` | yes | yes | File names, not content. Not refused today: Excel with macros or binary (`.xlsm`, `.xlsb`), OpenDocument, Keynote, Pages, Numbers, images |
+| `private_files` | yes | yes | File names, not content. Not refused: OpenDocument, Keynote, Pages, Numbers, images |
 | Forbidden strings | yes, private list | **no** | A public workflow must not hold the list; the hook refuses without it |
 | Owner review | — | on the PR | The only control of the meaning of a text |
 
-The first commits were published before the forbidden-strings check could run. The owner creates the list, then checks the tree and the commits already published before the merge.
+**Every commit of this PR, from the first (`22b1156`) on, was published without the forbidden-strings check.** Before the merge, the owner creates the list; the check then covers the complete tree and every published commit, and the owner reads names and texts. Only the commit range and a safe outcome are recorded. A match is a publication incident: closing the PR would not remove what was published.
 
 The patterns of `private_files`, in `.github/guardrails/policy.toml`:
 
@@ -88,7 +88,7 @@ The patterns of `private_files`, in `.github/guardrails/policy.toml`:
 (^|/)\.governance\.mk$        (^|/)\.forbidden-strings$
 \.(sqlite|sqlite3|db)(-wal|-shm|-journal)?$
 (?i)^data/
-(?i)\.(parquet|feather|arrow|orc|avro|csv|tsv|xlsx?|np[yz]|pkl|pickle|h5|hdf5|duckdb)$
+(?i)\.(parquet|feather|arrow|orc|avro|csv|tsv|xls[xmb]?|np[yz]|pkl|pickle|h5|hdf5|duckdb)$        <- xlsm, xlsb added
 (?i)\.(do[ct][xm]?|p(pt|ot|ps)[xm]?|pdf)$        <- added by this Story
 (?i)\.(zip|gz|zst|7z|tar)$        (?i)\.(log|jsonl|ndjson)$
 ```
@@ -104,16 +104,16 @@ The patterns of `private_files`, in `.github/guardrails/policy.toml`:
 | Adapted | 44 | See below |
 | New | 4 | Need, Story file, this plan, A0008 (its file name names the client material) |
 
-Adapted files that carry a control (lines added and removed, names normalised, before this revision):
+Adapted files that carry a control (lines added and removed, names normalised):
 
 | File | +/− | Change |
 |---|---|---|
-| `.github/guardrails/policy.toml` | 16/27 | Paths, patterns and dependency lists of §3.2 |
+| `.github/guardrails/policy.toml` | 17/28 | Paths, patterns and dependency lists of §3.2 |
 | `.github/workflows/ci.yml` | 2/12 | Type check, bench image and `pytest` steps removed |
 | `.pre-commit-config.yaml` | 1/7 | Type check hook removed |
 | `.claude/settings.json` | 3/0 | Three deny rules added |
 | `scripts/hygiene.py` | 2/4 | Founding ADR check removed |
-| `scripts/tests/test_hygiene.py` | 13/14 | Test of the removed check deleted; test of Word, PowerPoint and PDF added |
+| `scripts/tests/test_hygiene.py` | 14/15 | Test of the removed check deleted; tests of Word, PowerPoint, PDF, `.xlsm` and `.xlsb` added |
 | `scripts/tests/test_pins.py` | 6/1 | The fixtures bring their own allowed lists, since those of the repository are shorter |
 | `scripts/tests/test_patterns.py`, `test_rules.py` | 10/11 | Example paths and one dependency name |
 | `scripts/tests/test_gate_compatibility.py` | 5/2 | §3.3 |
@@ -132,6 +132,54 @@ evaluation=candidate  sha=2d4daa2a... outcome=FAIL
 ```
 
 The first line is the bootstrap exception: the base holds no policy. The two failures of `candidate` are G3 and G5: they wait for this review and for the `pr_review`. G1, G2, G4 and G6 pass.
+
+### 3.7 Manifest
+
+Every tracked file with its category. Braces expand as in a shell; the expansion was compared with `git ls-files` by a script.
+
+```text
+# Identical (45)
+{.editorconfig, .python-version, .secrets.baseline}
+.claude/hooks/save-plan.sh
+.github/{hygiene-requirements.txt, uv-requirements.txt}
+.github/workflows/pr-workflow-guardrails.yml
+documentation/process/SKILL_AUTHORING_STANDARD.md
+documentation/runbooks/.gitkeep
+documentation/templates/{TEMPLATE_epic.md, TEMPLATE_story.md}
+observability/dashboards/.gitkeep
+observability/dev/.gitkeep
+scripts/{__init__.py, check_forbidden_strings.sh, check_pins.py, gov_probe.py}
+scripts/tests/__init__.py
+scripts/tests/fixtures/pins/{lock_stale, non_registry_editable, non_registry_git, non_registry_index, non_registry_local_path, not_allowed, root_editable, root_virtual, unpinned_build, unpinned_groups, unpinned_optional, unpinned_project, valid}/{pyproject.toml, uv.lock}
+scripts/tests/fixtures/pins/no_lock/pyproject.toml
+# Identical after renaming (8)
+.claude/skills/story-advance/SKILL.md
+documentation/process/GITHUB_SETUP.md
+scripts/{gov.sh, guardrails.py, guardrails_gate.py}
+scripts/tests/{test_gate.py, test_obs_check.py, test_selfjudge.py}
+# Adapted (44)
+{.coderabbit.yaml, .gitignore, .pre-commit-config.yaml, CHANGELOG.md, CLAUDE.md, Makefile, README.md, SECURITY.md, env.example, pyproject.toml, uv.lock}
+.claude/settings.json
+.claude/skills/committee-review/SKILL.md
+.claude/skills/cr-round/SKILL.md
+.claude/skills/create-story/SKILL.md
+.devcontainer/devcontainer.json
+.github/PULL_REQUEST_TEMPLATE.md
+.github/guardrails/policy.toml
+.github/workflows/ci.yml
+.vscode/extensions.json
+documentation/adr/{A0001-adrs-file-numbered-written-english.md, A0006-minimal-exact-pinned-dependencies-release.md, A0007-silent-fallback.md, A0009-public-repository-hygiene.md, A0010-story-driven-process-gated-reviews.md, A0011-openproject-orchestrator-identifiers-only.md, A0012-committee-reviews-apply-this-repository.md, A0013-governance-observability-probe-fail-closed.md, index.md}
+documentation/process/{CLAUDE_CODE_SESSIONS.md, COMMITTEE_CONTEXT.md, GOVERNANCE_TOOLING.md, STORY_WORKFLOW.md}
+documentation/templates/{TEMPLATE_adr.md, TEMPLATE_plan_dossier.md, TEMPLATE_pr_review_dossier.md}
+observability/README.md
+scripts/hygiene.py
+scripts/tests/{test_gate_compatibility.py, test_hygiene.py, test_patterns.py, test_pins.py, test_rules.py, test_settings.py}
+# New (4)
+documentation/adr/A0008-structured-logging-client-material.md
+documentation/needs/CVN-N019-consulting-skills-library.md
+documentation/reviews/2026-12-31-CVN-N019-EA-S01-bootstrap-plan.md
+documentation/stories/CVN-N019-EA-S01.md
+```
 
 ## 4. ADR check
 
@@ -163,7 +211,24 @@ No test reads client material, calls the network or needs a real key.
 
 ## 8. Success criteria
 
-- The acceptance criteria of `documentation/stories/CVN-N019-EA-S01.md`.
+Acceptance criteria of the Story:
+
+- [ ] The script tests and every `repo-hygiene` check pass, locally and in CI.
+- [ ] The ADR index equals the set of ADR files; all ADRs are `draft`.
+- [ ] No business decision, Story or exception of another project remains in the ADRs, the committee context or the process documents.
+- [ ] No client material, host, key or private string in the repository; the forbidden-strings check has run.
+- [ ] The committee's `plan_review` and `pr_review` are obtained; the evidence block matches the PR's head.
+- [ ] The five conditions of the bootstrap exception hold and are recorded on the issue.
+
+The five conditions, cumulative (`documentation/process/GITHUB_SETUP.md`):
+
+1. `applicable` fails with `no_applicable_policy` and nothing else, and `git ls-tree -r --name-only <base SHA>` shows that the base holds no policy. The reason code alone is not proof: an extraction error could carry it too.
+2. `candidate` passes G1 to G6 on the PR's head.
+3. `repo-hygiene` passes.
+4. The committee's `plan_review` and `pr_review` are obtained, and the evidence block of the second matches the PR's current head.
+5. The exception is recorded with the PR number and the base and head SHAs, for this PR only.
+
+`make obs-check` also passes before the merge (§2). Its success will show that the tooling is ready then, never that it covered the earlier work.
 
 **Sensitive paths**: yes; the PR needs a committee `pr_review` and the `committee_review` evidence block (G5).
 
@@ -172,6 +237,9 @@ No test reads client material, calls the network or needs a real key.
 | # | Question | Recommendation |
 |---|---|---|
 | Q1 | Licence | Decide by M3 at the latest (Need, section 6) |
+| Q2 | Are D1 and D2 accepted, for this bootstrap only? | Accept. The acceptance waives neither the forbidden-strings check of the published commits, nor `make obs-check`, nor the two reviews before the merge |
+
+**Owner's decision on Q2**: not recorded yet. This revision is not submitted without it.
 
 ## 10. Departures
 
@@ -182,20 +250,33 @@ No test reads client material, calls the network or needs a real key.
 
 ## 11. Question for the committee
 
-The review covers the plan. The conformity of the files with it is the subject of the `pr_review`, with its own dossier. Decisions to validate:
+This review is differential: it covers the changes of §12. The answers of session `4b45fd97` to the four questions of revision 4 are inherited for unchanged content.
 
-1. Is the reduction of the controls (§3.2) justified, item by item?
-2. Is the temporary reference of the compatibility test (§3.3) acceptable until the next PR?
-3. Are the controls of client material (§3.4) sufficient, given that the private list stays out of CI and that some office formats are not refused?
-4. Can the plan be accepted with the departures D1 and D2?
+1. Does the owner's decision in §9 close B1?
+2. Do the manifest (§3.7), the criteria and the conditions (§8) close E1?
+3. Is the refusal of `.xlsm` and `.xlsb` (§3.2, §3.4) correct?
+
+## 12. Changes since revision 4
+
+Previous review: session `4b45fd97`, `REJECTED`; head `67d8bb673b66831967dacf94077273e4aae8bf77`; dossier SHA-256 `7b448a603d043c36ba33a1d75648edeecaa0f0e90da1b82dd6fc6148b36b6675`.
+
+| Finding | Treatment |
+|---|---|
+| B1 — no owner decision on D1 and D2 | §9, Q2. The publication without the private check is explicit in §3.4. The chronology and the stop rules are unchanged |
+| E1 — inventory and exit criteria | §3.7 and §8 |
+| Optional: `.xlsm`, `.xlsb` | Refused: one expression of `policy.toml` and two cases in `test_data_and_logs`. Other formats wait for a need |
+| Optional: separation of the checks in the PR checklist | Not taken: §3.4 states it |
+| Optional: reason of the local test skip | One test needs `detect-secrets`, absent from the local environment. Recorded again in the `pr_review` |
+
+The rest of the change is this plan and the Story's record. The size exceeds the target of a differential revision because G3 reads one complete plan.
 
 ---
 
 ## Verdict
 
-**Verdict**: `REJECTED` · **Date**: 2026-12-31 · **Committee session**: `4b45fd97` · **Meeting**: not registered yet
+**Verdict**:
 
-**Blockers**: B1 — D1 and D2 lack an explicit owner decision
+**Blockers**:
 
 **Owner decision**:
 

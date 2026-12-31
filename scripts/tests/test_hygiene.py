@@ -230,7 +230,7 @@ class PrivateFilesTest(TempTree):
 
     def test_data_and_logs(self) -> None:
         extensions = (
-            "parquet feather arrow orc avro csv tsv xls xlsx npy npz pkl pickle h5 hdf5 duckdb "
+            "parquet feather arrow orc avro csv tsv xls xlsx xlsm xlsb npy npz pkl pickle h5 hdf5 duckdb "
             "zip gz zst 7z tar log jsonl ndjson"
         ).split()
         bad = [f"tests/fixtures/bars.{extension}" for extension in extensions]
