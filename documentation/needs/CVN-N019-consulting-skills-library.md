@@ -42,18 +42,20 @@ A candidate that fails a condition is recorded with the reason and costs nothing
 4. **Release.** A version, a changelog line, the evaluation record identifier.
 5. **Use and review.** Each real use records the corrections the owner made. Repeated corrections become a change to the skill or to the foundation, evaluated again.
 
+The conditions and their order are those of A0003.
+
 | Decision | Evidence and consequence |
 |---|---|
-| `KEEP` | Gain at or above the margin, loading correct. Released. |
-| `REWORK` | Gain below the margin for a reason the card names. One rework, then a new evaluation. |
-| `REMOVE` | No gain after rework, or the task stopped recurring. The card and the record are kept; the skill is deleted. |
+| `KEEP` | Every condition met: gain at or above the margin, loading correct, no invention, output as the card requires. Released. |
+| `REWORK` | A condition fails for a cause that the record names and a change to the skill can correct. One rework, then a new evaluation. |
+| `REMOVE` | A condition fails for no correctable cause, or still fails after the rework, or the task stopped recurring. The card and the record are kept; the skill is deleted. |
 
 ## 4. Acceptance criteria
 
 | ID | Requirement | Evidence |
 |---|---|---|
 | K1 | Every released skill has a prior evaluation against the baseline, on at least three reference cases, with grid and margin dated before the run. | The evaluation record of each skill; reconciliation of the released skills with the records. |
-| K2 | Every skill loads when it should and not otherwise. | A fixed set of requests per skill, with and without the need for it; both rates reported. |
+| K2 | Every skill loads when it should and not otherwise. | A fixed set of requests per skill, with and without the need for it; both rates reported. For M0: ten requests, at least nine right, missed and unwanted loads reported separately (A0003). |
 | K3 | No client material in the repository. | In CI and at commit: a secret scan and a refusal of private file types (data, logs, archives, Word, PowerPoint, PDF). At commit only, on the owner's machine: a search for a private list of forbidden strings, which never enters a public workflow. No check reads the meaning of a text: the owner reviews every example, invented or rewritten. |
 | K4 | Voice, charter and glossary have one home. | A check that no skill repeats a rule of the foundation. |
 | K5 | The library serves real work. | Ten real deliverables produced with it. For each: the owner's time and the corrections made, beside the owner's estimate without it. Descriptive. |
@@ -117,8 +119,9 @@ Founding decisions to write as ADRs:
 Open, for the owner:
 
 - Licence. Without one, the public repository grants no right of reuse; the decision is due at M3 at the latest.
-- Language of the skills. Deliverables exist in French and in English.
-- The task of M0. Recommendation: the deck on the charter, because its handover note and scripts already exist and give the strongest baseline.
+- Language of the skills after M0. Deliverables exist in French and in English.
+
+Decided by the owner on 2027-01-01: the task of M0 is the deck on the house charter, in French (`documentation/skills/house-charter-deck.md`), because its handover note and scripts already exist and give the strongest baseline.
 
 ## 7. Closure
 

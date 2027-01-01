@@ -263,10 +263,10 @@ The size exceeds the budget of a plan (about 5,800 tokens for 5,000) because the
 
 ## Verdict
 
-**Verdict**:
+**Verdict**: `PASSED` · **Date**: 2027-01-01 · **Committee session**: `4d06bfb9` · **Meeting**: `meeting#337`
 
-**Blockers**:
+**Blockers**: none
 
-**Owner decision**:
+**Owner decision**: Q1, Q2, Q3 and D1 accepted (§9).
 
 **Waiver**:

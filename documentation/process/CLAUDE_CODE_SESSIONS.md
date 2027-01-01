@@ -17,6 +17,11 @@ Copy each list into the Story when it is created and into its plan dossier as ac
 
 - [x] `scripts/tests/test_gate_compatibility.py`: replace `git rev-parse HEAD` by the full SHA of the commit that brought the bootstrap PR to `main` (`be08dff37ba1903fd1214a3bf45e39d44d6681d1`).
 
-### The Story that writes the founding ADRs (A0002 to A0004)
+### The Story that writes the last of the founding ADRs (A0002 to A0004; A0003 is written)
 
 - [ ] Restore in `scripts/hygiene.py` the check that the founding ADRs exist, with its test.
+
+### The Story that prepares the evaluation of M0 (A0003)
+
+- [ ] Before the skill is written: establish on `T1`, with a two-line probe skill, that a skill of the owner loads in Cowork and that its loading record is reliable, points (a) to (c). If not, stop and return to the committee.
+- [ ] Before any run: decide whether the runs export telemetry, by amending A0013.
