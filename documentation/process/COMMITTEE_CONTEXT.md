@@ -24,7 +24,7 @@ Two questions stay separate: does the library save the owner's time on real work
 | Governance | Cloned from the owner's `cvntradeAg` repository, without its code, its history or its research decisions (2026-12-31) |
 | Reductions of the clone | No type check, test, bench or model-run command; one development dependency; the paths, file patterns and founding ADR check of the laboratory removed (2026-12-31, before any plan review: see the bootstrap plan) |
 | Departures D1 and D2 of the bootstrap | Accepted for `CVN-N019-EA-S01` only: implementation before the plan review; start without a tracker Story and without `make obs-check`. The forbidden-strings check of the published commits, `make obs-check` and both reviews stay required before the merge (2026-12-31, bootstrap plan §9) |
-| Task of M0 | The deck on the house charter, in French, at most 10 slides; minimum gain of 2 points out of 12; loading correct at 9 right out of 10 (2027-01-01, plan of `CVN-N019-EA-S02` §9) |
+| Task of M0 | The deck on the house charter, in French, at most 10 slides; minimum gain of 2 points out of 12; loading correct at 9 right out of 10 (2027-01-01, plan of `CVN-N019-EA-S02` §9). The official template and its structural elements are part of the mandatory output check (2027-01-01, departure D2 of the Story) |
 | Founding ADR check | Restored, with its test, by the Story that writes the last of A0002 to A0004 (2027-01-01, departure D1 of the same plan) |
 
 Everything else in the Need is a proposal in `draft`: licence, language of the skills after M0, Epics.

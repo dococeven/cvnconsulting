@@ -25,6 +25,10 @@ Fix, before any run, how the first skill of the library is judged (M0): the eval
 
 None taken here: the check that the founding ADRs exist moves to the Story that writes the last of A0002 to A0004 (departure D1 of the plan).
 
+## Departure from the approved plan
+
+**D2**, decided by the owner on 2027-01-01, after the `PASSED` verdict of the plan: the mandatory output check also covers the official template and its structural elements, for both arms, with the consequences already set for the other breaches of format. Minor graphic defects stay scored. The thresholds do not change. Submitted to the committee with the PR.
+
 ## Sensitive paths expected
 
 Yes, `documentation/process/COMMITTEE_CONTEXT.md`: a committee `pr_review` is required at PR time (G5).

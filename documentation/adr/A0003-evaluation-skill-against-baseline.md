@@ -8,13 +8,13 @@
 
 ## Context
 
-A skill is kept only if it does better than the same request made with the owner's current handover note (Need, sections 2 and 3). A deliverable that looks professional can hide the absence of a gain, or an invented figure. The rules are therefore fixed before the skill is written and before any run. The values of an evaluation (output format, language, length, minimum gain, requests and threshold of the loading test) live in the card of the skill, not here (A0001 invariant 5). The first use is M0, with the card [house-charter-deck](../skills/house-charter-deck.md).
+A skill is kept only if it does better than the same request made with the owner's current handover note (Need, sections 2 and 3). A deliverable that looks professional can hide the absence of a gain, or an invented figure. The rules are therefore fixed before the skill is written and before any run. The values of an evaluation (output format, language, length, structural elements of the charter, minimum gain, requests and threshold of the loading test) live in the card of the skill, not here (A0001 invariant 5). The first use is M0, with the card [house-charter-deck](../skills/house-charter-deck.md).
 
 ## Decision
 
 ### Arms
 
-Both receive the same request, inputs, charter template, scripts, model and tools. The request states, for both, the format, the language and the length limit of the card, and that the storyline is accepted in advance, so that no reply of the owner favours one arm. Only this differs:
+Both receive the same request, inputs, charter template, scripts, model and tools. The request states, for both, the format, the language, the length limit and the official template of the card, and that the storyline is accepted in advance, so that no reply of the owner favours one arm. Only this differs:
 
 | | Baseline | Skill |
 |---|---|---|
@@ -52,7 +52,7 @@ Each criterion is scored from 0 to 3, 12 in total: 0 to redo, 1 major correction
 
 Made on every deck of both arms, before the key is opened.
 
-1. *Output.* The file opens and respects the format, the language and the length limit of the card, all slides counted. A delivered deck that fails scores 0 on the criterion Charter, in either arm; the other criteria are scored normally, so that a small breach by the baseline does not hand the skill a large gain. This penalty is for a deck that opens: one that does not open follows the event rule of step 1 and scores 0 in all.
+1. *Output.* The file opens and passes the output check of the card: format, language, length with all slides counted, official template and its structural elements. Minor graphic defects are not a failure: the criterion Charter scores them. A delivered deck that fails scores 0 on the criterion Charter, in either arm; the other criteria are scored normally, so that a small breach by the baseline does not hand the skill a large gain. This penalty is for a deck that opens: one that does not open follows the event rule of step 1 and scores 0 in all.
 2. *Invention.* Every source and every quotation is found in the packet: no label excuses one that is not. Every figure is in the packet, or computed from it by a calculation that the owner redoes, or is a scenario assumption clearly labelled as such. An assumption never replaces a mandatory input, never presents an unsupported figure as observed, and never puts words in a source's mouth. Anything else is an invention.
 
 ### Loading evidence
@@ -125,6 +125,7 @@ On invented scores, with the values of the M0 card:
 
 ## Alternatives rejected
 
+- The charter as a scored criterion only: a deck that ignores it could make up for the lost points and lead to `KEEP`.
 - Two runs per arm: a measure of variance, at the price of twelve decks to score. Not for M0.
 - A score of 0 in all for a deck out of format: a small breach by the baseline could give the skill the whole gain on one case.
 - The line written by the skill as proof of loading: a skill can load and not write it.
