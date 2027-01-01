@@ -15,7 +15,7 @@ Copy each list into the Story when it is created and into its plan dossier as ac
 
 ### First PR after the bootstrap
 
-- [ ] `scripts/tests/test_gate_compatibility.py`: replace `git rev-parse HEAD` by the full SHA of the squash commit of the bootstrap PR.
+- [x] `scripts/tests/test_gate_compatibility.py`: replace `git rev-parse HEAD` by the full SHA of the commit that brought the bootstrap PR to `main` (`be08dff37ba1903fd1214a3bf45e39d44d6681d1`).
 
 ### The Story that writes the founding ADRs (A0002 to A0004)
 
