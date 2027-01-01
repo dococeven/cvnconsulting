@@ -94,6 +94,20 @@ Proposed Epics:
 
 The skills named under `EC` to `EE` are candidates. Each still has to pass section 2.
 
+### Candidate pool
+
+Fifty task names taken on 2026-12-31 from a public consulting toolkit, by its five families. Only the names are recorded, none of its content. The pool is a checklist for finding recurrent tasks: it is neither a target nor a commitment, and section 5 still excludes a generic pack. The sort by Epic is a proposal; the owner decides.
+
+| Family | Close to a proposed Epic | Others |
+|---|---|---|
+| Strategy and problem solving | `ED`: Problem Framing, Issue Tree, MECE Structuring, Hypothesis Builder | Market Sizing, Market Mapping, Industry Analysis, PESTLE Analysis, Five Forces, Competitor Mapping |
+| Growth and business design | none | SWOT Analysis, Growth Strategy, Go-to-Market, Pricing Strategy, Product Strategy, Customer Segmentation, Value Proposition, Portfolio Strategy, Scenario Planning, Strategic Roadmap |
+| Research and data | `ED`: Interview Guide, Insight Synthesis | Research Brief, Source Validation, Expert Synthesis, Survey Design, Benchmarking, Data Cleaning, Data Analysis, KPI Dashboard |
+| Finance and diligence | `ED`: Operating Model | Revenue Model, Cost Analysis, Unit Economics, DCF Valuation, Sensitivity Analysis, Financial Forecast, Business Case, Due Diligence, Risk Assessment |
+| Execution and deliverables | `EC`: Executive Summary, Storyline Builder, Pyramid Principle, Slide Deck Builder, Chart Selection, QA Review, Executive Briefing. `ED`: Process Mapping, Transformation Plan, Change Management | none |
+
+A name leaves the pool in one of three ways: it gets a skill card once the owner shows that it meets the first three conditions of section 2, it is merged into another candidate, or it is dropped with the reason.
+
 Founding decisions to write as ADRs:
 
 - Skill format, authoring standard and the single foundation.
