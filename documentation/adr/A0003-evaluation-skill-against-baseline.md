@@ -27,7 +27,7 @@ Both receive the same request, inputs, charter template, scripts, model and tool
 
 ### Packets and freeze
 
-For each case, a private folder holds the request and the inputs with their sources, including the five mandatory inputs of the card, and nothing of the accepted deck. Three complete packets are required before the first run; an incomplete case is completed or replaced before the freeze. A private manifest lists the SHA-256 of each packet, the note, the template, the scripts and the skill, with the model and the settings. Its own SHA-256 is published, with the date, on the Story that runs the evaluation. Nothing in it changes afterwards.
+For each case, a private folder holds the request and the inputs with their sources, including the five mandatory inputs of the card, and nothing of the accepted deck. Three complete packets are required before the first run; an incomplete case is completed or replaced before the freeze. A private manifest lists the SHA-256 of each packet, the card, the note, the template, the scripts and the skill, with the model and the settings. Its own SHA-256 is published, with the date, on the Story that runs the evaluation. Nothing in it changes afterwards.
 
 ### Runs
 
