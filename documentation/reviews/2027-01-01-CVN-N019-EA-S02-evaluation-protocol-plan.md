@@ -1,10 +1,10 @@
 # Plan — `CVN-N019-EA-S02` — Evaluation protocol and skill card for M0: the deck on the house charter
 
-**Story**: `CVN-N019-EA-S02` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: `wp#322` · **Issue**: #9 · **Date**: 2027-01-01 · **Revision**: 1
+**Story**: `CVN-N019-EA-S02` (Epic A — Initialisation, governance and foundation, proposed) · **wp**: `wp#322` · **Issue**: #9 · **Date**: 2027-01-01 · **Revision**: 2
 
 > Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, key, client material, personal data or content of a private repository. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
 >
-> **History.** Revision 1: first version.
+> **History.** Revision 1: first version, never submitted. Revision 2, the first one submitted: the owner's decisions on Q1 to Q3 (§9); how loading is observed, its two error rates, and a new case after a rework (§3.3).
 
 ## 1. Goal and scope
 
@@ -101,7 +101,11 @@
 
 **Also recorded, without effect on the decision.** The owner's correction time for each deck, measured, or estimated and marked as such.
 
-**Loading test.** Ten invented requests, written before the skill: five that call for it, five close ones that do not (a note, a written summary, the review of an existing deck, a deck on a client's charter, a question about slides). Each is sent once, in a new task. Both rates are reported. Loading is correct with at least nine right out of ten.
+**Loading test.** Ten invented requests, written before the skill: five that call for it, five close ones that do not (a note, a written summary, the review of an existing deck, a deck on a client's charter, a question about slides). Each is sent once, in a new task.
+
+- **Proof of loading.** The body of the skill, read only once the skill is triggered (§2, fact 1), starts with the instruction to write one fixed line in the conversation: the skill's name and version. The line present means loaded; absent, not loaded. The quality of the output proves nothing. The line never goes into the deck, so the blinding holds. In the six scored runs, the assistant that copies the decks also checks that the line is present in every skill run and absent from every baseline run; otherwise the pair is invalid and recorded as failed.
+- **Two rates, published separately**: missed loads (out of the five requests that call for the skill) and unwanted loads (out of the five others).
+- Loading is correct with at least nine right out of ten.
 
 **Decision**, by the owner:
 
@@ -111,9 +115,9 @@
 | `REWORK` | One of these conditions fails for a reason that the record names and a change to the skill can correct. Once only |
 | `REMOVE` | Otherwise, or after a rework that fails |
 
-After a rework, both arms are run again on all the cases. Since `R1` to `R3` have then been seen, new cases are preferred; if they are reused, the record says that the evidence is weaker.
+After a rework, both arms are run again on `R1` to `R3`, under the same conditions. These cases have then been seen, so this evidence is weaker, and the record says so. `KEEP` then also requires one new case, `R4`, independent of `R1` to `R3` and of `T1`, frozen after the rework and before its runs: on it, the skill does not score below the baseline and invents nothing. Without such a case, the decision waits.
 
-**Records.** Scores, packets, decks, key and corrections stay private. The repository receives the decision, the mean gain, the two loading rates, the number of inventions, the manifest digest and the dates; no score by case.
+**Records.** Scores, packets, decks, key and corrections stay private. The repository receives the decision, the mean gain, the rates of missed and of unwanted loads, the number of inventions, the manifest digest and the dates; no score by case.
 
 **Limits, stated in every record.** Three cases and one run per arm measure no variance. The result supports a decision on this skill for this owner, and no general claim.
 
@@ -129,6 +133,7 @@ After a rework, both arms are run again on all the cases. Since `R1` to `R3` hav
 | Step 1 | A storyline with one message title per slide, submitted to the owner; the request may accept it in advance |
 | Step 2 | A PowerPoint file on the house charter, at most 10 slides |
 | Language | French for M0 |
+| Loading line | The skill's name and version, written first in the conversation, never in the deck |
 | Reference cases | `R1`, `R2`, `R3`; tuning case `T1`. Private, outside the working tree |
 | Grid, minimum gain | Those of A0003: 2 points out of 12 |
 | Merged candidates of the pool | Storyline Builder, Slide Deck Builder, Chart Selection |
@@ -162,7 +167,7 @@ None.
 ## 7. Test plan
 
 1. No script changes, so no new test. The existing checks apply: `adr_index` fails if A0003 is missing from the index; G4 fails if the index or the committee context is not updated.
-2. Before the frozen runs, in the later Story, one rehearsal of both arms on `T1`: the skill loads when on and not when off, the model is the same, no memory or instruction appears. `T1` is never scored.
+2. Before the frozen runs, in the later Story, one rehearsal of both arms on `T1`: the loading line appears with the skill on and not with it off, the model is the same, no memory or instruction appears. `T1` is never scored.
 
 No test reads client material, calls the network or needs a real key.
 
@@ -184,6 +189,12 @@ No test reads client material, calls the network or needs a real key.
 | Q2 | Is loading correct with nine right out of ten? | Yes |
 | Q3 | Is D1 accepted? | Yes |
 
+**Owner's decision on Q1, Q2 and Q3, 2027-01-01**, given before the first submission (translated from French):
+
+> I accept Q1, Q2 and Q3, including the departure D1 until the Story that writes the last of the three founding ADRs. I want the protocol to state how the actual loading of the skill is observed, and the two categories of triggering errors to be published separately.
+
+Both requests are met in §3.3.
+
 ## 10. Departures
 
 | # | Departure | Where |
@@ -194,7 +205,7 @@ No test reads client material, calls the network or needs a real key.
 
 1. Does the protocol give a fair comparison between the handover note and the skill, at the cost of six decks?
 2. Are the blinding and its recorded limit sufficient for a decision to keep or remove?
-3. Are the decision rules complete and free of overlap?
+3. Are the decision rules complete and free of overlap, including after a rework?
 4. Is leaving the general card format to A0002 acceptable under A0007 invariant 2?
 5. Is D1 acceptable?
 
