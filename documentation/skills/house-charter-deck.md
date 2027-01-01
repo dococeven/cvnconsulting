@@ -2,7 +2,7 @@
 
 **Milestone**: M0 · **Introduced by**: `CVN-N019-EA-S02` · **Accepted by the owner**: 2027-01-01 · **State**: candidate, not written
 
-> How it is judged: [A0003](../adr/A0003-evaluation-skill-against-baseline.md). The fields of this card are not a general format, which is for A0002 to define. Its input and output checks apply at once. Nothing private here: cases are named by identifiers only.
+> How it is judged: [A0003](../adr/A0003-evaluation-skill-against-baseline.md). This card holds the values that A0003 refers to; they are frozen with the first manifest. Its fields are not a general format, which is for A0002 to define. Its input and output checks apply at once. Nothing private here: cases are named by identifiers only.
 
 | Field | Value |
 |---|---|
@@ -14,10 +14,11 @@
 | Step 1 | A storyline with one message title per slide, submitted to the owner; the request may accept it in advance |
 | Step 2 | A PowerPoint file on the house charter, at most 10 slides |
 | Language | French for M0 |
-| Output check | Opens as a PowerPoint, in French, at most 10 slides (A0003) |
+| Output check | Opens as a PowerPoint, in French, at most 10 slides |
 | Loading line | The skill's name and version, written first in the conversation, never in the deck. It corroborates a loading, no more |
 | Reference cases | `R1`, `R2`, `R3`; tuning case `T1`. Private, outside the working tree |
-| Grid, minimum gain | Those of [A0003](../adr/A0003-evaluation-skill-against-baseline.md): 2 points out of 12 |
+| Minimum gain | A mean of 2 points out of 12 on the grid of A0003: the three differences add up to at least 6 |
+| Loading correct | At least nine right out of ten, that is, right positives and negatives of (5, 5), (5, 4) or (4, 5) |
 | Merged candidates of the pool | Storyline Builder, Slide Deck Builder, Chart Selection |
 
 ## Loading test
