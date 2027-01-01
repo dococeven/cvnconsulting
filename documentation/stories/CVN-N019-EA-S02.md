@@ -1,6 +1,6 @@
 # Story `CVN-N019-EA-S02` — Evaluation protocol and skill card for M0: the deck on the house charter
 
-**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed, `wp#320`, #4) · **wp**: `wp#322` · **Issue**: #9 · **State**: In specification
+**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed, `wp#320`, #4) · **wp**: `wp#322` · **Issue**: #9 · **State**: In testing
 
 > Identifiers only (A0011): no tracker address or link. States and their criteria: `documentation/process/STORY_WORKFLOW.md`.
 
@@ -36,6 +36,6 @@ Yes, `documentation/process/COMMITTEE_CONTEXT.md`: a committee `pr_review` is re
 | Branch | `docs/cvn-n019-ea-s02-evaluation-protocol` |
 | Plan dossier | `documentation/reviews/2027-01-01-CVN-N019-EA-S02-evaluation-protocol-plan.md` |
 | Plan review | revision 2: `REJECTED`, session `0f7edf8e` (`meeting#336`); revision 3: `PASSED`, session `4d06bfb9` (`meeting#337`) |
-| PR | |
+| PR | #10 |
 | PR review | |
 | Merged | |
