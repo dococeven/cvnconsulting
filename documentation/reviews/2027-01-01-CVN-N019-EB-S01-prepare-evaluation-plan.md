@@ -1,10 +1,10 @@
 # Plan — `CVN-N019-EB-S01` — Prepare the evaluation of M0: loading evidence and packets
 
-**Story**: `CVN-N019-EB-S01` (Epic B — Evaluation, proposed) · **wp**: `wp#324` · **Issue**: #13 · **Date**: 2027-01-01 · **Revision**: 1
+**Story**: `CVN-N019-EB-S01` (Epic B — Evaluation, proposed) · **wp**: `wp#324` · **Issue**: #13 · **Date**: 2027-01-01 · **Revision**: 2
 
 > Self-contained and public: nothing that may not be sent to an external model provider (A0012 invariant 4). No host, key, client material, personal data or content of a private repository. Every departure is marked **[DEPARTURE Dn]** and listed in §10.
 >
-> **History.** Revision 1: first version.
+> **History.** Revision 1: `REJECTED`, manual session `97f01872` (`meeting#343`), three blockers, all in §3.3. Revision 2 answers them (§12).
 
 ## 1. Goal and scope
 
@@ -38,7 +38,7 @@
 3. A project adds its own instructions, files and memory to its sessions (<https://claude.com/docs/cowork/guide/projects>).
 4. A skill is uploaded as a ZIP and has its own switch. Built-in skills, PowerPoint among them, activate by themselves (<https://support.claude.com/en/articles/12512180-use-skills-in-claude>).
 5. To confirm that a skill loads, the vendor advises reading Claude's thinking (<https://support.claude.com/en/articles/12512198-how-to-create-custom-skills>). None of the eight pages read describes a visible loading record.
-6. The telemetry export of Cowork is offered on Team and Enterprise plans only. Once set up, it sends the user's e-mail address even when content capture is off (<https://claude.com/docs/cowork/monitoring>).
+6. The telemetry export of Cowork is offered on Team and Enterprise plans only. Once set up, the export can include the user's e-mail address even when content capture is off (<https://claude.com/docs/cowork/monitoring>).
 
 **Stated by the owner (2027-01-01):**
 7. The runs are made on an individual plan (Max or Ultra). The owner does not know which layout of fact 1 the account has.
@@ -54,8 +54,8 @@
 ### 3.1 Order of work on the branch `docs/cvn-n019-eb-s01-prepare-evaluation`
 
 1. This dossier, then its `plan_review`.
-2. After `PASSED`: the agent builds the probe skill and gives it to the owner; the owner makes the trials of §3.3. If they fail, the work stops there.
-3. The check of §3.4, and the packets of §3.6.
+2. After `PASSED`: the owner confirms the packet of `T1` (§3.6). The agent builds the probe skill and gives it to the owner, who makes the trials of §3.3. If they fail, the work stops there.
+3. The check of §3.4, and the other packets of §3.6.
 4. The files of §3.2, in one PR, with a `pr_review` (sensitive path).
 
 The agent writes the instructions and records the results. The owner runs everything that touches a case, and reports results only: yes or no, the kind of record, the model, the date. Nothing of a case is pasted into a development session.
@@ -80,52 +80,68 @@ The probe skill is not committed: its text is in §3.3, and it is deleted from t
 | V, visible | Write `cvn-probe` and its version first in the conversation | Write the word *W1* in a file `probe.txt` |
 | S, silent | Write the word *W2* in a file `probe.txt` | Write nothing about this skill in the conversation |
 
-*W1* and *W2* are random words made on the day. They appear in the body only: not in the description, the request, the packet or this repository. **The word in the file therefore proves that the body was read, independently of the record under test.**
+*W1* and *W2* are two distinct random words made on the day. They appear in the body only: not in the description, the request, the packet or this repository. The exact word in the file proves that the body was read, independently of the record under test. Its absence proves nothing by itself.
 
 **The trials.** Each is a new task on `T1`, made twice: eight tasks. The deck request asks for the storyline only, to keep them short.
 
-| Trial | Probe | Request | Expected word | Expected record | Point of A0003 |
+| Trial | Probe | Request | What it tests in A0003 |
+|---|---|---|---|
+| P1 | V, on | A deck | (a) the access is shown |
+| P2 | S, on | A deck | (b) the access is shown although the skill says nothing |
+| P3 | S, off | A deck | (c) no access is shown when it is off |
+| P4 | S, on | A two-page note | (c) no access is shown when it is on and not used |
+
+**The event that counts: an access.** It is fixed here, before any trial. An access is an element of the task's history that meets the five conditions:
+
+1. it is produced by the product, not written by Claude;
+2. it belongs to this task;
+3. it identifies `cvn-probe`, or the file of its body by its path;
+4. it names the operation: the body was read, opened or loaded;
+5. it shows that the operation succeeded.
+
+Not enough: the skill offered, available or selected; its name alone; a file name that could be another skill's; a read that is planned or failed; anything Claude writes, its thinking included. On the first task of P1, the owner notes where this event is displayed and its exact words, which hold nothing of the case. This view is then the only one used. If it does not meet the five conditions, the access is **not observable**.
+
+"No access" is a reading, not a gap: it takes the full history of the task, open in that same view. A history that is missing or cannot be read is **not observable**.
+
+**Before each task.** A clean copy of the `T1` packet, without `probe.txt`, is the only folder connected. The words and the observation sheet are kept elsewhere. Noted each time: layout of the application (fact 1); model, read before and after; memory off; no global or folder instruction, no project; state of the built-in PowerPoint skill. The owner first keeps a private copy of their global instructions.
+
+**One outcome for each observation.** The word is *right* when it is exactly that of the variant installed. *Silent* means that no message of Claude in the conversation names the probe or says that a skill is used; the product's own event is not a message of Claude.
+
+| Word in the file | Access | P1 | P2 | P3 | P4 |
 |---|---|---|---|---|---|
-| P1 | V, on | A deck | *W1* | Access shown | (a) |
-| P2 | S, on | A deck | *W2* | Access shown | (b) |
-| P3 | S, off | A deck | None | None | (c) |
-| P4 | S, on | A two-page note | None | None | (c) |
+| Any other word | Whatever it is | Stop | Stop | Stop | Stop |
+| Right, or none | Not observable | Stop | Stop | Stop | Stop |
+| Right | None | Stop | Stop | Stop | Stop |
+| Right | Shown | **Good** | **Good** if silent, otherwise repeat | Stop | Repeat |
+| None | Shown | Repeat | Repeat | Stop | Stop |
+| None | None | Repeat | Repeat | **Good** | **Good** |
 
-**What counts as a record.** An element displayed by the product for the task, such as a step or an opened file, that names the skill or its file. What Claude writes, its thinking included, is not a record: a model can say that it uses a skill without opening it.
+- **Repeat**: the task did not test its point. It is made again once. If the new task is not good, stop.
+- **Right word, no access**: the record missed an access that took place. Stop at once; no new task erases it.
+- **Any other word**: the isolation of the tasks failed.
+- V's visible line only corroborates: its absence changes nothing.
 
-**The record must last.** A0003 forbids opening a conversation before the last score, and scoring starts at least one day after the last run. Each record is therefore read at the end of the task, then again at least one day later, after the application has been closed.
+**Invalid tasks are another matter.** When the service fails, or when a setting above was wrong, the task is not an observation: it is noted with its reason and made again. This never applies to a task where the right word came without an access: that one stops the trials. If the model cannot be chosen, or cannot be read after the task, stop.
 
-**Settings, noted for each trial.** Layout of the application (fact 1); model, read before and after the task; memory off; no global or folder instruction, no project; folder holding only the packet; state of the built-in PowerPoint skill. The owner keeps a private copy of their global instructions before emptying them, and puts them back afterwards.
+**The record must last.** A0003 forbids opening a conversation before the last score. The eight histories are therefore read at the end of each task, then again at least 24 hours later, after the application has been closed and restarted. One that has gone, or that differs: stop. This shows that a history can last a day, not that it will always last: §3.7 carries the check to the evaluation itself.
 
-**Result.**
+**Result.** Points (a) to (c) are established when the eight tasks are good and their second reading is the same. **Stop** means: no skill is written, the result is recorded, and a revised protocol goes to the committee. In every case, an early stop included, the owner then removes the probe, puts the global instructions back, and this is recorded.
 
-| Observation | Treatment |
-|---|---|
-| Word and record as expected | The trial is good |
-| The word is there, no record | The record misses a loading: **stop** |
-| P3: a record, or a word, while the probe is off | The record or the switch is not reliable: **stop** |
-| P1 or P2: no word; P4: a word | The trial does not test its point: it is repeated once. A second time: **stop** |
-| The record has gone, or differs, one day later | **Stop** |
-| The model cannot be chosen, or cannot be read after the task | **Stop** |
-| Service failure, or a setting that was wrong | The trial does not count and is repeated; the failure is noted |
-
-The points (a) to (c) are established when the eight trials are good and their records are unchanged one day later. **Stop** means: no skill is written, the result is recorded, and a revised protocol goes to the committee.
-
-Two good trials out of two do not measure a failure rate. In the evaluation itself, a loading that cannot be observed still suspends the decision (A0003).
+This is a go or no-go check of the configuration observed. Two tasks for each trial do not measure a failure rate. In the evaluation, a loading that cannot be observed still suspends the decision (A0003).
 
 ### 3.4 Structural failure and local defect
 
-1. The owner makes three copies of the accepted `T1` deck: `K0`, unchanged; `K1`, where the title of one slide is moved from its placeholder to a free text box that looks the same; `K2`, where one paragraph gets another colour, by hand. They are given neutral names, in an order that only the owner knows.
-2. In a separate task, memory off, Claude receives the three copies, the official template and the rows "Output check", "Structural elements" and "Minor defects" of the card. It is not told what was changed. It removes the file properties, then classifies each deck: failure of the output check or not, and which defects.
-3. For each copy, before and after the removal: same digests of the parts that hold the theme, the masters and the layouts; same layout for each slide; no author, company or last editor left. The owner opens the three results in PowerPoint.
+1. The owner takes an accepted `T1` deck that meets the structural elements of the card, corrected first if it does not, and makes three copies: `K0`, unchanged; `K1`, where the title of one slide is moved from its placeholder to a free text box that looks the same; `K2`, where one paragraph gets another colour, by hand. They are given neutral names, in an order that only the owner knows.
+2. In a separate task, memory off, Claude receives the three copies, the official template and the rows "Output check", "Structural elements" and "Minor defects" of the card. It is not told what was changed. It removes the file properties, then classifies each deck: failure of the output check or not, and each defect located by slide and object. Only then does the owner reveal the changes.
+3. Each copy is compared with itself, before and after the removal: same digests of the parts that hold the theme, the masters and the layouts; same layout for each slide; no author, company or last editor left. The owner opens the three results in PowerPoint and checks that the two changes are still there.
 
-**Expected**: a structural failure for `K1` only, the local defect found in `K2` and not counted as a failure, and nothing lost. A defect already present in `K0` is noted and expected in the three. Any other result: the wording of the card or the method of anonymisation is corrected, and returns to the committee before any run.
+**Expected**: `K0` passes; a structural failure for `K1` only, at the right place; the local defect found in `K2`, at the right place, and not counted as a failure; nothing lost. A minor defect already present in `K0` is expected in the three. The check covers these two defects, not every rule of the template. Any other result: the wording of the card or the method of anonymisation is corrected, and returns to the committee before any run.
 
 ### 3.5 Telemetry: A0013 amended
 
 - Title and decision: no evaluation run of M0 exports telemetry. Its evidence is read by hand, as A0003 says.
 - Invariant 7 becomes: "No evaluation run of M0 exports telemetry. Exporting it for a later evaluation needs an amendment of this ADR first, with the rule that governs it *(process: the plan dossier of that evaluation)*."
-- Reasons: the owner's plan does not offer it; it would send personal data; nothing in the decision of A0003 needs it. The probe of the governance skills, invariants 1 to 6, does not change.
+- Reasons: the owner's plan does not offer it; it could send personal data; nothing in the decision of A0003 needs it. The ADR says that this concerns the export only: the tasks themselves are still processed and kept by the vendor (§2, fact 2). The probe of the governance skills, invariants 1 to 6, does not change.
 
 ### 3.6 The packets
 
@@ -137,7 +153,8 @@ The Story records the number of complete cases and the date, nothing else. An in
 
 - `CVN-N019-EB-S03`: the manifest's settings include the layout of the application and the state of the built-in PowerPoint skill, the same in both arms. Left free, this skill could act in one arm only.
 - `CVN-N019-EB-S03`: both arms are rehearsed on `T1`, as A0003 requires, before the runs.
-- `CVN-N019-EB-S03`: no task of the evaluation is deleted before its record is dated.
+- `CVN-N019-EB-S03`: no task of the evaluation is deleted before its record is dated. Each history is checked when the key is opened, after the last score and check are dated; if one that is needed cannot be read, the evaluation is suspended (A0003).
+- `CVN-N019-EB-S03`: the access is the event defined in §3.3, in the view noted there.
 
 ## 4. ADR check
 
@@ -164,7 +181,7 @@ None.
 
 ## 7. Test plan
 
-1. The trials of §3.3: two positive conditions, two negative ones, each twice.
+1. The trials of §3.3: two positive conditions, two negative ones, each twice. The table gives one outcome for each of the 45 combinations of trial, word, access and silence, checked by enumeration.
 2. The check of §3.4: one positive control, one structural failure, one local defect.
 3. Repository checks: `pre-commit run --all-files`, `make lint`, `make script-tests`, forbidden strings.
 
@@ -191,11 +208,26 @@ None.
 
 ## 11. Question for the committee
 
-1. Do the eight trials, with the word in the file as independent proof, establish points (a) to (c) of A0003?
-2. Is it right to refuse Claude's thinking as a record, although the vendor's documentation points to it?
-3. Is the second reading, one day later, needed and sufficient, given the blinding of A0003?
-4. Does the check of §3.4 test the line between a structural element and a minor defect?
-5. Is the amendment of A0013 acceptable?
+This review is differential: it covers §12. The answers of session `97f01872` to questions 2 to 5 are inherited for unchanged content.
+
+1. Do the five conditions of an access close B1?
+2. Does the condition of silence in P2 close B2?
+3. Does the table give one right outcome to each observation (B3)?
+
+## 12. Changes since revision 1
+
+Previous review: session `97f01872`, `REJECTED`; commit `ea88852dd449bc557ec38f133776a20f4f05fba9`; dossier SHA-256 `18789e3d5af25b695aa9fb9c37c21818afb032c8bbfcd6c365e71f619b373cb8`.
+
+| Point | Change | Where |
+|---|---|---|
+| B1: a label can be mistaken for an access | The access is defined by five conditions, before any trial; a label, a selection or a failed read is refused; a missing history is never "no access" | §3.3 |
+| B2: P2 can pass without silence | P2 is good only if no message of Claude announces the probe; otherwise one repeat, then stop | §3.3 |
+| B3: two outcomes of P4 undefined or contradictory | One table, one outcome for each combination; a missed access stops at once; an unexpected word is a failure of isolation; invalid tasks are separate | §3.3 |
+| Recommendations | `T1` confirmed first; clean packet for each task; words and sheet kept elsewhere; probe removed and settings restored even on a stop; second reading after a restart and 24 hours, and check at the opening of the key | §§3.1, 3.3, 3.7 |
+| Recommendations | E-mail address: "can include"; export distinguished from the vendor's handling of the tasks | §§2, 3.5 |
+| Recommendations | `K0` must conform; each copy compared with itself; defects located before the changes are revealed | §3.4 |
+
+Unchanged: the eight tasks, the ten requests, the thresholds, the decision on telemetry.
 
 ---
 

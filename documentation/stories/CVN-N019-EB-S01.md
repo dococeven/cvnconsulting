@@ -36,7 +36,7 @@ Yes, `documentation/process/COMMITTEE_CONTEXT.md` (A0013 changes): a committee `
 |---|---|
 | Branch | `docs/cvn-n019-eb-s01-prepare-evaluation` |
 | Plan dossier | `documentation/reviews/2027-01-01-CVN-N019-EB-S01-prepare-evaluation-plan.md` |
-| Plan review | |
+| Plan review | revision 1: `REJECTED`, session `97f01872` (`meeting#343`) |
 | PR | |
 | PR review | |
 | Merged | |
