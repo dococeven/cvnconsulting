@@ -35,7 +35,7 @@ Yes, `documentation/process/COMMITTEE_CONTEXT.md`: a committee `pr_review` is re
 |---|---|
 | Branch | `docs/cvn-n019-ea-s02-evaluation-protocol` |
 | Plan dossier | `documentation/reviews/2027-01-01-CVN-N019-EA-S02-evaluation-protocol-plan.md` |
-| Plan review | |
+| Plan review | revision 2: `REJECTED`, session `0f7edf8e` (`meeting#336`) |
 | PR | |
 | PR review | |
 | Merged | |
