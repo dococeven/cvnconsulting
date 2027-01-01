@@ -1,6 +1,6 @@
 # Story `CVN-N019-EA-S02` — Evaluation protocol and skill card for M0: the deck on the house charter
 
-**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed, `wp#320`, #4) · **wp**: `wp#322` · **Issue**: #9 · **State**: In testing
+**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed, `wp#320`, #4) · **wp**: `wp#322` · **Issue**: #9 · **State**: In progress
 
 > Identifiers only (A0011): no tracker address or link. States and their criteria: `documentation/process/STORY_WORKFLOW.md`.
 
@@ -27,7 +27,7 @@ None taken here: the check that the founding ADRs exist moves to the Story that 
 
 ## Departure from the approved plan
 
-**D2**, decided by the owner on 2027-01-01, after the `PASSED` verdict of the plan: the mandatory output check also covers the official template and its structural elements, for both arms, with the consequences already set for the other breaches of format. Minor graphic defects stay scored. The thresholds do not change. Submitted to the committee with the PR.
+**D2**, decided by the owner on 2027-01-01, after the `PASSED` verdict of the plan: the mandatory output check also covers the official template and its structural elements, for both arms, with the consequences already set for the other breaches of format. Minor graphic defects stay scored. The thresholds do not change. Submitted to the committee as revision 4 of the plan (§10), before the `pr_review`. `STORY_WORKFLOW.md` returns the Story to In specification; the tracker's tooling refuses that transition, so the Story waits in In progress, with no work on the documents until the verdict.
 
 ## Sensitive paths expected
 

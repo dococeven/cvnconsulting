@@ -111,6 +111,7 @@ On invented scores, with the values of the M0 card:
 | +3, +3, +3, one quotation of the skill absent from the packet and labelled as an assumption | Condition c fails |
 | Baseline 10, skill 12 on each case, one deck of 11 slides by the skill | That deck falls from 12 to 9: conditions a (a difference of −1) and d fail |
 | Five right positives, three right negatives, two silent unwanted loads | 8 out of 10: condition b fails |
+| On each case +2 on three criteria and −3 on Charter, the skill's decks being off the template | The gain is enough, but condition d fails |
 | After the rework: +2, +2, +2, then 0 on `R4`, compliant, no invention | `KEEP` |
 | After the rework: +2, +2, +1 | `REMOVE`, without `R4` |
 | After the rework: all met, no `R4` yet | Pending |
