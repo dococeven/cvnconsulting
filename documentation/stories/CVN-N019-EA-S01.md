@@ -1,6 +1,6 @@
 # Story `CVN-N019-EA-S01` — Need and governance layer of the repository
 
-**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed, `wp#320`, #4) · **wp**: `wp#321` · **Issue**: #2 · **State**: New
+**Epic**: `CVN-N019-EA` — Initialisation, governance and foundation (proposed, `wp#320`, #4) · **wp**: `wp#321` · **Issue**: #2 · **State**: Closed
 
 > Identifiers only (A0011): no tracker address or link. States and their criteria: `documentation/process/STORY_WORKFLOW.md`.
 
@@ -15,12 +15,12 @@ Give the new, public cvnconsulting repository the governance layer of the owner'
 
 ## Acceptance criteria
 
-- [ ] The script tests and every `repo-hygiene` check pass, locally and in CI.
-- [ ] The ADR index equals the set of ADR files; all ADRs are `draft`.
-- [ ] No business decision, Story or exception of another project remains in the ADRs, the committee context or the process documents.
-- [ ] No client material, host, key or private string in the repository; the forbidden-strings check has run.
-- [ ] The committee's `plan_review` and `pr_review` are obtained; the evidence block matches the PR's head.
-- [ ] The five conditions of the bootstrap exception (`documentation/process/GITHUB_SETUP.md`) hold and are recorded on the issue.
+- [x] The script tests and every `repo-hygiene` check pass, locally and in CI.
+- [x] The ADR index equals the set of ADR files; all ADRs are `draft`.
+- [x] No business decision, Story or exception of another project remains in the ADRs, the committee context or the process documents.
+- [x] No client material, host, key or private string in the repository; the forbidden-strings check has run.
+- [x] The committee's `plan_review` and `pr_review` are obtained; the evidence block matches the PR's head.
+- [x] The five conditions of the bootstrap exception (`documentation/process/GITHUB_SETUP.md`) hold and are recorded on the issue.
 
 ## Sensitive paths expected
 
@@ -36,4 +36,4 @@ Yes: a committee `pr_review` is required (G5).
 | PR | #1 |
 | PR review | `PASSED`, session `9be92727` (`meeting#323`) |
 | Merged | 2026-12-31, commit `be08dff37ba1903fd1214a3bf45e39d44d6681d1`. **Departure from A0010, invariant 1**: a merge commit instead of a squash merge. Its tree is that of the PR's final head, `d199b3cb98c58e01e09c25404750af4abb66a945` |
-| After the merge | the compatibility test is pinned to that commit by the next PR; the GitHub settings are for the owner to apply |
+| After the merge | the compatibility test is pinned to that commit by PR #5 (`pr_review` `PASSED`, session `bd33122d`, `meeting#324`); the GitHub settings are applied and recorded on issue #2 |
