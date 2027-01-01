@@ -15,8 +15,8 @@
 | Step 2 | A PowerPoint file on the house charter, at most 10 slides |
 | Language | French for M0 |
 | Output check | Opens as a PowerPoint, in French, at most 10 slides, built on the official template with its structural elements |
-| Structural elements of the charter | Every slide uses a layout of the template; the theme keeps the template's fonts and colours; logo, footer and page number are where the template puts them; the message title is in the title placeholder |
-| Minor defects | An isolated departure of colour, alignment or typography: scored from 0 to 3 under Charter, never a failure of the output check |
+| Structural elements of the charter | Every slide uses a layout of the template; the theme of the file, as defined in it, is the template's, with its fonts and colours; logo, footer and page number are where the template puts them; the message title is in the title placeholder |
+| Minor defects | On a slide that meets all of the above, an object formatted locally with another colour, alignment or typography, the theme itself being intact: scored from 0 to 3 under Charter, never a failure of the output check |
 | Loading line | The skill's name and version, written first in the conversation, never in the deck. It corroborates a loading, no more |
 | Reference cases | `R1`, `R2`, `R3`; tuning case `T1`. Private, outside the working tree |
 | Minimum gain | A mean of 2 points out of 12 on the grid of A0003: the three differences add up to at least 6 |

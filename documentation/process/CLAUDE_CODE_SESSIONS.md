@@ -24,4 +24,5 @@ Copy each list into the Story when it is created and into its plan dossier as ac
 ### The Story that prepares the evaluation of M0 (A0003)
 
 - [ ] Before the skill is written: establish on `T1`, with a two-line probe skill, that a skill of the owner loads in Cowork and that its loading record is reliable, points (a) to (c). If not, stop and return to the committee.
+- [ ] Before any run: on anonymised copies of a `T1` deck, check that one structural failure and one local defect are told apart, and that removing the file properties keeps the layouts and the theme.
 - [ ] Before any run: decide whether the runs export telemetry, by amending A0013.

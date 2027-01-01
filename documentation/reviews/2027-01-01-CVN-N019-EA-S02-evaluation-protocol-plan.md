@@ -291,10 +291,10 @@ The size exceeds the budget of a plan (5,000 tokens) because the protocol is giv
 
 ## Verdict
 
-**Verdict**:
+**Verdict**: `PASSED` · **Date**: 2027-01-01 · **Committee session**: `980a2199` · **Meeting**: `meeting#339`
 
-**Blockers**:
+**Blockers**: none
 
-**Owner decision**:
+**Owner decision**: Q1, Q2, Q3, D1 and D2 accepted (§9).
 
 **Waiver**:
