@@ -305,9 +305,9 @@ Full diff: `git diff af927c577416a9a114185568fd3cfe26b222aa45 357b067286ebdf62f0
 
 ## Verdict
 
-**Verdict**:
+**Verdict**: `PASSED` · **Date**: 2027-01-01 · **Committee session**: `2da3a04b` · **Meeting**: `meeting#340`
 
-**Blockers**:
+**Blockers**: none
 
 **Owner decision**:
 
